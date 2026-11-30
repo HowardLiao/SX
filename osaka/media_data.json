@@ -108,28 +108,6 @@
     "lon": null
   },
   {
-    "id": "IMG_2071.mov",
-    "file": "videos/IMG_2071.mp4",
-    "thumb": "video_posters/IMG_2071_poster.jpg",
-    "poster": "video_posters/IMG_2071_poster.jpg",
-    "is_video": true,
-    "day": 1,
-    "date": "2026-11-26",
-    "time": "12-30",
-    "chapter": "Day 1: 海之京都・天橋立與伊根舟屋",
-    "spot": "天橋立・傘松公園",
-    "title": "傘松公園登山吊椅・眺望飛龍觀",
-    "desc": "搭乘單人吊椅索道直上傘松公園，俯瞰日本三景天橋立倒立昇龍奇景。",
-    "tags": [
-      "天橋立",
-      "海之京都",
-      "纜車",
-      "影音"
-    ],
-    "lat": null,
-    "lon": null
-  },
-  {
     "id": "IMG_2064.JPG",
     "file": "thumbs/IMG_2064.JPG",
     "thumb": "thumbs/IMG_2064.JPG",
