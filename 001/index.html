@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>全勤獎金制度治理轉型報告｜盛欣網絡 營運治理委員會</title>
+  <meta name="description" content="零增長總成本 × 經營層風險控制｜盛欣網絡 營運治理委員會 線上檢視簡報" />
+  <meta property="og:title" content="全勤獎金制度治理轉型報告｜盛欣網絡 營運治理委員會" />
+  <meta property="og:description" content="消除公司與負責人勞檢風險，以值班代理津貼穩固維護及營運團隊（僅供線上檢視）" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #FAF7F2;
+      --bg-surface: #F2EEE8;
+      --bg-card: #FFFFFF;
+      --border-stone: #E8E2D9;
+      --text-muted: #7A7267;
+      --text-taupe: #B8AFA3;
+      --text-ink: #2B2B2B;
+      --milan-forest: #2F4538;
+      --milan-sage: #3E5848;
+      --milan-gold: #C8A96A;
+      --milan-gold-soft: rgba(200, 169, 106, 0.16);
+      --milan-rust: #9C5B4A;
+      --milan-rust-soft: rgba(156, 91, 74, 0.10);
+      --milan-forest-soft: rgba(47, 69, 56, 0.08);
+      --font-sans: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-stage: 0 18px 48px rgba(43, 43, 43, 0.10), 0 2px 8px rgba(43, 43, 43, 0.05);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: #EFECE6;
+      color: var(--text-ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
+    }
+
+    /* Strict Anti-Print Block */
+    .print-block-notice {
+      display: none;
+    }
+    @media print {
+      #app, .overview-modal, .toast {
+        display: none !important;
+        visibility: hidden !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      .print-block-notice {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 80vh;
+        text-align: center;
+        padding: 40px;
+        color: #2F4538;
+        font-family: var(--font-sans);
+      }
+      .print-block-notice h1 {
+        font-size: 22pt;
+        margin-bottom: 12px;
+      }
+      .print-block-notice p {
+        font-size: 12pt;
+        color: #555;
+      }
+    }
+
+    /* App Shell */
+    #app {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: #24352B;
+      color: #FAF7F2;
+      border-bottom: 1px solid rgba(200, 169, 106, 0.28);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--milan-gold);
+      flex-shrink: 0;
+    }
+    .topbar-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .viewonly-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--milan-gold);
+      background: rgba(200, 169, 106, 0.14);
+      border: 1px solid rgba(200, 169, 106, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .tb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #FAF7F2;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .tb-btn:hover {
+      background: rgba(200, 169, 106, 0.22);
+      border-color: var(--milan-gold);
+    }
+    .tb-btn.active {
+      background: var(--milan-gold);
+      color: #24352B;
+      border-color: var(--milan-gold);
+      font-weight: 700;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(47, 69, 56, 0.14);
+      position: relative;
+      z-index: 35;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--milan-forest), var(--milan-gold));
+      width: 4.76%;
+      transition: width 0.25s ease;
+    }
+
+    /* Main Stage */
+    .stage-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 16px;
+      width: 100%;
+    }
+    .slide-frame {
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      min-height: 610px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-stage);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .slide-frame.theme-dark {
+      background: var(--milan-forest);
+      color: #FAF7F2;
+      border-color: rgba(200, 169, 106, 0.35);
+    }
+
+    /* Watermark Layer */
+    .watermark-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      overflow: hidden;
+      opacity: 0.045;
+      background-image: repeating-linear-gradient(
+        -28deg,
+        transparent 0,
+        transparent 110px,
+        rgba(47, 69, 56, 0.01) 110px
+      );
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      align-items: center;
+      justify-items: center;
+    }
+    .slide-frame.theme-dark .watermark-layer {
+      opacity: 0.06;
+    }
+    .wm-item {
+      transform: rotate(-24deg);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+      color: var(--milan-forest);
+    }
+    .slide-frame.theme-dark .wm-item {
+      color: var(--milan-gold);
+    }
+
+    /* Slide Inner Layout */
+    .slide-inner {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 40px 52px 32px;
+    }
+
+    .slide-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--milan-gold);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .slide-kicker::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--milan-gold);
+      display: inline-block;
+    }
+    .slide-h2 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--milan-forest);
+      margin: 0 0 22px 0;
+      letter-spacing: 0.01em;
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+    .slide-footer-meta {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-stone);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      gap: 12px;
+    }
+    .slide-frame.theme-dark .slide-footer-meta {
+      border-top-color: rgba(200, 169, 106, 0.25);
+      color: rgba(250, 247, 242, 0.72);
+    }
+
+    /* Cover & Section Dividers */
+    .cover-layout {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px 0;
+    }
+    .cover-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .cover-logo {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .cover-main {
+      margin: 28px 0;
+    }
+    .cover-title {
+      font-family: var(--font-serif);
+      font-size: 48px;
+      line-height: 1.18;
+      font-weight: 700;
+      color: #FAF7F2;
+      margin: 14px 0 18px;
+      letter-spacing: 0.02em;
+    }
+    .cover-title span {
+      color: var(--milan-gold);
+    }
+    .cover-subtitle {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--milan-gold);
+      margin: 0 0 12px;
+      letter-spacing: 0.04em;
+    }
+    .cover-desc {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: rgba(250, 247, 242, 0.88);
+      max-width: 680px;
+      margin: 0;
+    }
+    .cover-meta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(200, 169, 106, 0.35);
+      font-size: 13px;
+      color: rgba(250, 247, 242, 0.82);
+      letter-spacing: 0.06em;
+    }
+
+    .part-number {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--milan-gold);
+      margin-bottom: 14px;
+    }
+    .part-title {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 700;
+      color: #FAF7F2;
+      margin: 0 0 14px;
+      line-height: 1.25;
+    }
+    .part-sub {
+      font-size: 17px;
+      color: rgba(250, 247, 242, 0.82);
+      margin: 0;
+      letter-spacing: 0.04em;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-soft {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .card-forest {
+      background: var(--milan-forest);
+      color: #FAF7F2;
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+    }
+    .card-rust {
+      background: var(--milan-rust-soft);
+      border: 1px solid rgba(156, 91, 74, 0.30);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .num-badge {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--milan-gold);
+      line-height: 1;
+    }
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--milan-forest);
+      margin: 0;
+    }
+    .card-forest .card-title {
+      color: var(--milan-gold);
+    }
+    .card-text {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-ink);
+      margin: 0;
+    }
+    .card-forest .card-text {
+      color: rgba(250, 247, 242, 0.90);
+    }
+    .risk-arrow {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--milan-rust);
+      border-top: 1px dashed var(--border-stone);
+    }
+    .tag-pill {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--milan-forest-soft);
+      color: var(--milan-forest);
+      letter-spacing: 0.04em;
+    }
+    .tag-pill.gold {
+      background: var(--milan-gold-soft);
+      color: #8A6D32;
+    }
+    .tag-pill.rust {
+      background: var(--milan-rust-soft);
+      color: var(--milan-rust);
+    }
+
+    /* KPI Highlight */
+    .kpi-huge {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--milan-rust);
+    }
+    .kpi-huge.forest {
+      color: var(--milan-forest);
+    }
+    .kpi-huge.gold {
+      color: var(--milan-gold);
+    }
+
+    /* Banner Callout */
+    .banner-rust {
+      background: var(--milan-rust);
+      color: #FAF7F2;
+      padding: 13px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .banner-forest {
+      background: var(--milan-forest);
+      color: #FAF7F2;
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 600;
+      border-left: 4px solid var(--milan-gold);
+    }
+    .banner-gold {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--milan-gold);
+      border-left: 5px solid var(--milan-gold);
+      color: var(--milan-forest);
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* Tables */
+    .milan-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-stone);
+      background: var(--bg-card);
+    }
+    .milan-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .milan-table th {
+      background: var(--milan-forest);
+      color: #FAF7F2;
+      font-weight: 600;
+      padding: 12px 16px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .milan-table td {
+      padding: 11px 16px;
+      border-top: 1px solid var(--border-stone);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .milan-table tr:nth-child(even) td {
+      background: #FCFBF8;
+    }
+    .milan-table td.col-key {
+      font-weight: 700;
+      color: var(--milan-forest);
+      white-space: nowrap;
+    }
+    .milan-table td.col-good {
+      font-weight: 700;
+      color: var(--milan-forest);
+      background: rgba(47, 69, 56, 0.05);
+    }
+    .milan-table td.col-risk {
+      color: var(--milan-rust);
+    }
+
+    /* Bar Chart (Slide 05) */
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 128px 1fr 64px;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .bar-label {
+      font-weight: 600;
+      color: var(--text-ink);
+      text-align: right;
+    }
+    .bar-track {
+      height: 26px;
+      background: var(--bg-surface);
+      border-radius: 5px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      padding-left: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #FFF;
+    }
+    .bar-val {
+      font-weight: 700;
+      color: var(--milan-forest);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Structure Swap Diagram (Slide 07 & 12) */
+    .swap-grid {
+      display: grid;
+      grid-template-columns: 1fr 96px 1fr;
+      align-items: center;
+      gap: 14px;
+    }
+    .stack-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stack-header {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .stack-item {
+      padding: 11px 14px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-stone);
+      background: var(--bg-surface);
+    }
+    .stack-item.rust {
+      background: var(--milan-rust-soft);
+      border-color: rgba(156, 91, 74, 0.35);
+      color: var(--milan-rust);
+    }
+    .stack-item.forest {
+      background: var(--milan-forest);
+      border-color: var(--milan-forest);
+      color: #FAF7F2;
+    }
+    .stack-item.gold {
+      background: var(--milan-gold-soft);
+      border-color: var(--milan-gold);
+      color: #5C461B;
+    }
+    .swap-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .swap-pill {
+      background: var(--milan-gold);
+      color: #24352B;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .swap-arrow {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--milan-forest);
+      line-height: 1;
+    }
+
+    /* Pipeline Flow (Slide 14) */
+    .pipeline {
+      display: grid;
+      grid-template-columns: 1fr 24px 1fr 24px 1.35fr 24px 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+    .pipe-node {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-stone);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--milan-forest);
+    }
+    .pipe-node.gate {
+      background: var(--milan-rust);
+      border-color: var(--milan-rust);
+      color: #FAF7F2;
+    }
+    .pipe-node small {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.88;
+      margin-top: 3px;
+    }
+    .pipe-arrow {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--milan-gold);
+    }
+    .leave-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .leave-pill {
+      background: var(--milan-forest);
+      color: #FAF7F2;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--milan-gold);
+    }
+
+    /* Steps Timeline (Slide 15 & 18) */
+    .step-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--milan-forest);
+      color: var(--milan-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .clean-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    /* Presenter Notes Drawer */
+    .notes-panel {
+      width: 100%;
+      max-width: 1120px;
+      margin-top: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-stone);
+      border-left: 4px solid var(--milan-gold);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      display: none;
+    }
+    .notes-panel.open {
+      display: block;
+    }
+    .notes-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--milan-forest);
+      margin-bottom: 5px;
+    }
+    .notes-text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-ink);
+    }
+
+    /* Bottom Navigation Dock */
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 10px 20px 18px;
+      width: 100%;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--milan-forest);
+      color: #FAF7F2;
+      border: 1px solid var(--milan-forest);
+      border-radius: 8px;
+      padding: 9px 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--milan-sage);
+    }
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .slide-counter {
+      min-width: 88px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--milan-forest);
+      font-variant-numeric: tabular-nums;
+      background: #FFFFFF;
+      border: 1px solid var(--border-stone);
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+    .kbd-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-left: 8px;
+    }
+
+    /* Overview Grid Modal */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 38, 32, 0.90);
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      padding: 20px 24px;
+      overflow-y: auto;
+    }
+    .overview-modal.open {
+      display: flex;
+    }
+    .overview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto 18px;
+      color: #FAF7F2;
+    }
+    .overview-header h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--milan-gold);
+    }
+    .overview-grid {
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+      padding-bottom: 28px;
+    }
+    .ov-card {
+      background: var(--bg-canvas);
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .ov-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--milan-gold);
+    }
+    .ov-card.current {
+      border-color: var(--milan-gold);
+      box-shadow: 0 0 0 2px rgba(200, 169, 106, 0.35);
+    }
+    .ov-card.dark {
+      background: var(--milan-forest);
+      color: #FAF7F2;
+    }
+    .ov-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--milan-gold);
+      letter-spacing: 0.1em;
+    }
+    .ov-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--milan-forest);
+      line-height: 1.35;
+    }
+    .ov-card.dark .ov-title {
+      color: #FAF7F2;
+    }
+    .ov-kicker {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .ov-card.dark .ov-kicker {
+      color: rgba(250, 247, 242, 0.72);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #24352B;
+      color: var(--milan-gold);
+      border: 1px solid var(--milan-gold);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 95;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .slide-inner {
+        padding: 28px 28px 24px;
+      }
+      .grid-4, .grid-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .swap-grid {
+        grid-template-columns: 1fr;
+      }
+      .swap-arrow {
+        transform: rotate(90deg);
+      }
+      .pipeline {
+        grid-template-columns: 1fr;
+      }
+      .pipe-arrow {
+        transform: rotate(90deg);
+      }
+      .kbd-hint {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 9px 12px;
+      }
+      .topbar-title {
+        font-size: 12.5px;
+      }
+      .viewonly-badge {
+        display: none;
+      }
+      .tb-btn {
+        padding: 5px 8px;
+        font-size: 11.5px;
+      }
+      .stage-wrap {
+        padding: 10px 10px 8px;
+      }
+      .slide-frame {
+        min-height: 520px;
+        border-radius: 10px;
+      }
+      .slide-inner {
+        padding: 22px 18px 18px;
+      }
+      .cover-title {
+        font-size: 32px;
+      }
+      .cover-subtitle {
+        font-size: 16px;
+      }
+      .part-title {
+        font-size: 28px;
+      }
+      .slide-h2 {
+        font-size: 21px;
+        margin-bottom: 14px;
+      }
+      .grid-2, .grid-3, .grid-4, .grid-5 {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .bar-row {
+        grid-template-columns: 92px 1fr 48px;
+        gap: 8px;
+        font-size: 12px;
+      }
+      .kpi-huge {
+        font-size: 34px;
+      }
+      .bottom-bar {
+        padding: 8px 12px 14px;
+        gap: 10px;
+      }
+      .nav-btn {
+        padding: 8px 14px;
+        font-size: 13px;
+      }
+      .milan-table th, .milan-table td {
+        padding: 9px 10px;
+        font-size: 12.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-block-notice">
+    <h1>僅供線上檢視｜禁止列印與下載</h1>
+    <p>《全勤獎金制度治理轉型報告》為盛欣網絡營運治理委員會內部機密簡報，不提供列印、轉存 PDF 或離線下載。</p>
+  </div>
+
+  <div id="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="topbar-title">全勤獎金制度治理轉型報告｜營運治理委員會</span>
+        <span class="viewonly-badge">🔒 僅供線上檢視 · 禁止下載</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="tb-btn" id="btnOverview" aria-label="簡報總覽">📑 總覽</button>
+        <button type="button" class="tb-btn" id="btnNotes" aria-label="演講備註">📝 備註</button>
+        <button type="button" class="tb-btn" id="btnFullscreen" aria-label="全螢幕">⛶ 全螢幕</button>
+      </div>
+    </header>
+
+    <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="21" aria-valuenow="1" id="progressTrack">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <main class="stage-wrap">
+      <section class="slide-frame" id="slideFrame" aria-live="polite">
+        <div class="watermark-layer" aria-hidden="true">
+          <span class="wm-item">僅供線上檢視 · 盛欣網絡</span>
+          <span class="wm-item">營運治理委員會 · 嚴禁下載</span>
+          <span class="wm-item">僅供線上檢視 · 盛欣網絡</span>
+          <span class="wm-item">營運治理委員會 · 嚴禁下載</span>
+          <span class="wm-item">僅供線上檢視 · 盛欣網絡</span>
+          <span class="wm-item">營運治理委員會 · 嚴禁下載</span>
+          <span class="wm-item">僅供線上檢視 · 盛欣網絡</span>
+          <span class="wm-item">營運治理委員會 · 嚴禁下載</span>
+          <span class="wm-item">僅供線上檢視 · 盛欣網絡</span>
+        </div>
+        <div class="slide-inner" id="slideContent"></div>
+      </section>
+
+      <aside class="notes-panel" id="notesPanel" aria-label="演講備註">
+        <div class="notes-label">演講備註｜Speaker Notes</div>
+        <p class="notes-text" id="notesText"></p>
+      </aside>
+    </main>
+
+    <footer class="bottom-bar">
+      <button type="button" class="nav-btn" id="btnPrev">← 上一頁</button>
+      <div class="slide-counter" id="slideCounter">01 / 21</div>
+      <button type="button" class="nav-btn" id="btnNext">下一頁 →</button>
+      <span class="kbd-hint">快捷鍵：← → 翻頁 ｜ G 總覽 ｜ N 備註 ｜ F 全螢幕</span>
+    </footer>
+  </div>
+
+  <div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="簡報總覽目錄">
+    <div class="overview-header">
+      <h3>簡報總覽目錄（共 21 頁）</h3>
+      <button type="button" class="tb-btn" id="btnCloseOverview">✕ 關閉</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var SLIDES = [
+        {
+          id: 1,
+          dark: true,
+          kicker: 'CORPORATE GOVERNANCE × RISK HEDGING',
+          title: '全勤獎金制度治理轉型',
+          notes: '開場定位：以零增長總成本，換取經營層風險控制。不談法條與員工健康，直接談錢與風險。前半段說明為什麼要改：罰鍰與事故風險、成本中立解法；後半段說明怎麼改：四維度、五大治理方針與控制節點。最後請吳總做一個低風險決策。',
+          html: function () {
+            return (
+              '<div class="cover-layout">' +
+                '<div class="cover-top">' +
+                  '<div class="slide-kicker">CORPORATE GOVERNANCE × RISK HEDGING</div>' +
+                  '<img src="assets/logo.png" alt="盛欣網絡" class="cover-logo" draggable="false" />' +
+                '</div>' +
+                '<div class="cover-main">' +
+                  '<h1 class="cover-title">全勤獎金制度<br /><span>治理轉型</span></h1>' +
+                  '<p class="cover-subtitle">零增長總成本 × 經營層風險控制</p>' +
+                  '<p class="cover-desc">消除公司與負責人勞檢風險，以值班代理津貼穩固維護及營運團隊</p>' +
+                '</div>' +
+                '<div class="cover-meta-line">' +
+                  '<span>盛欣網絡｜營運治理委員會｜2026.12</span>' +
+                  '<span>🔒 僅供線上檢視 · 不提供下載</span>' +
+                '</div>' +
+              '</div>'
+            );
+          }
+        },
+        {
+          id: 2,
+          dark: true,
+          kicker: 'PART 1',
+          title: '為什麼要改：風險與成本',
+          notes: '為什麼要改：風險與成本：罰鍰曝險、事故代價與成本中立的結構對調',
+          html: function () {
+            return (
+              '<div class="cover-layout">' +
+                '<div class="cover-top">' +
+                  '<div class="part-number">PART 1</div>' +
+                  '<img src="assets/logo.png" alt="盛欣網絡" class="cover-logo" draggable="false" />' +
+                '</div>' +
+                '<div class="cover-main">' +
+                  '<h1 class="part-title">為什麼要改：風險與成本</h1>' +
+                  '<p class="part-sub">罰鍰曝險、事故代價與成本中立的結構對調</p>' +
+                '</div>' +
+                '<div class="cover-meta-line">' +
+                  '<span>盛欣網絡｜營運治理委員會</span>' +
+                  '<span>02 / 21</span>' +
+                '</div>' +
+              '</div>'
+            );
+          }
+        },
+        {
+          id: 3,
+          dark: false,
+          kicker: 'CURRENT STATE',
+          title: '扣罰型全勤製造四個破口',
+          notes: '現況四個破口：法定假別誤扣是最直接的違法風險；加班費基數爭議是勞檢常見缺失；抱病出勤是營運風險；據點自訂規則讓集團無法控管。對員工而言，全勤獎金看得到拿不到，也削弱徵才吸引力。',
+          html: function () {
+            return (
+              '<div class="slide-kicker">CURRENT STATE</div>' +
+              '<h2 class="slide-h2">扣罰型全勤製造四個破口</h2>' +
+              '<div class="slide-body">' +
+                '<div class="grid-2">' +
+                  '<div class="card">' +
+                    '<div class="num-badge">01</div>' +
+                    '<h3 class="card-title">法定假別誤扣</h3>' +
+                    '<p class="card-text">特休、產檢、安胎、陪產、公傷病被連動扣全勤</p>' +
+                    '<div class="risk-arrow">→ 違法，一經檢舉即受罰並公布負責人姓名</div>' +
+                  '</div>' +
+                  '<div class="card">' +
+                    '<div class="num-badge">02</div>' +
+                    '<h3 class="card-title">加班費基數爭議</h3>' +
+                    '<p class="card-text">扣全勤後平日每小時工資額認定不一</p>' +
+                    '<div class="risk-arrow">→ 勞檢易認定加班費短付</div>' +
+                  '</div>' +
+                  '<div class="card">' +
+                    '<div class="num-badge">03</div>' +
+                    '<h3 class="card-title">抱病出勤</h3>' +
+                    '<p class="card-text">維護及營運人員不敢請病假</p>' +
+                    '<div class="risk-arrow">→ 判斷力下降、服務中斷、團隊傳染</div>' +
+                  '</div>' +
+                  '<div class="card">' +
+                    '<div class="num-badge">04</div>' +
+                    '<h3 class="card-title">據點自訂規則</h3>' +
+                    '<p class="card-text">子公司、各部門、外包單位自創扣款規則</p>' +
+                    '<div class="risk-arrow">→ 集團無法統一控管法遵風險</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="slide-footer-meta"><span>盛欣網絡｜營運治理委員會</span><span>CURRENT STATE · 03 / 21</span></div>'
+            );
+          }
+        },
+        {
+          id: 4,
+          dark: false,
+          kicker: 'BOTTOM LINE',
+          title: '零增長總成本，換來兩項經營層風險控制',
+          notes: '這不是福利加碼，而是經營層風險控制：以零增長或極小的總成本，消除公司被罰與吳總負責人姓名被公布的風險，同時用值班代理津貼穩固維護及營運團隊。',
+          html: function () {
+            return (
+              '<div class="slide-kicker">BOTTOM LINE</div>' +
+              '<h2 class="slide-h2">零增長總成本，換來兩項經營層風險控制</h2>' +
+              '<div class="slide-body">' +
+                '<div class="grid-3">' +
+                  '<div class="card">' +
+                    '<div class="num-badge">01</div>' +
+                    '<h3 class="card-title">總成本零增長</h3>' +
+                    '<p class="card-text">薪資總包重新精算，雇主法定負擔增幅控制在極小範圍</p>' +
+                  '</div>' +
+                  '<div class="card">' +
+                    '<div class="num-badge">02</div>' +
+                    '<h3 class="card-title">消除勞檢風險</h3>' +
+                    '<p class="card-text">扣罰名目歸零，公司免於按次累加的罰鍰，吳總免於負責人姓名被公布</p>' +
+                  '</div>' +
+                  '<div class="card">' +
+                    '<div class="num-badge">03</div>' +
+                    '<h3 class="card-title">穩固營運韌性</h3>' +
+                    '<p class="card-text">值班代理津貼讓維護及營運人員有人補位，不再帶病出勤</p>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="banner-forest">核心定位：這不是福利加碼，而是以成本中立的結構對調，為經營層建立法律與營運雙重護城河。</div>' +
+              '</div>' +
+              '<div class="slide-footer-meta"><span>盛欣網絡｜營運治理委員會</span><span>BOTTOM LINE · 04 / 21</span></div>'
+            );
+          }
+        },
+        {
+          id: 5,
+          dark: false,
+          kicker: '01｜潛在勞檢與訴訟成本',
+          title: '罰款不看公司大小，負責人姓名照樣公布',
+          notes: '25 人規模的公司，罰款金額確實比較低：依臺北市裁罰基準，小型事業單位第 1 次違規罰 2 到 15 萬元，約是全勤扣款 4 個月到 2.5 年的節省。但三件事不看規模：第一，依第 80 條之 1，第 1 次受罰就公布公司與吳總的姓名；第二，限期未改善就按次處罰，第 3 次 15 到 30 萬，第 8 次以上 100 萬；第三，若被認定故意違反，可再加重二分之一到一倍。各縣市裁罰基準不同，實際以公司所在地為準。',
+          html: function () {
+            return (
+              '<div class="slide-kicker">01｜潛在勞檢與訴訟成本</div>' +
+              '<h2 class="slide-h2">罰款不看公司大小，負責人姓名照樣公布</h2>' +
+              '<div class="slide-body">' +
+                '<div class="grid-2">' +
+                  '<div class="chart-card">' +
+                    '<h3 class="card-title">全勤節省 vs. 罰鍰曝險（萬元）</h3>' +
+                    '<div class="bar-row">' +
+                      '<div class="bar-label">每年扣發全勤<br /><small style="color:var(--text-muted);font-weight:400;">（試算）</small></div>' +
+                      '<div class="bar-track"><div class="bar-fill" style="width:6%;background:var(--milan-forest);"></div></div>' +
+                      '<div class="bar-val">6 萬</div>' +
+                    '</div>' +
+                    '<div class="bar-row">' +
+                      '<div class="bar-label">第 1 次罰鍰上限</div>' +
+                      '<div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--milan-gold);"></div></div>' +
+                      '<div class="bar-val">15 萬</div>' +
+                    '</div>' +
+                    '<div class="bar-row">' +
+                      '<div class="bar-label">第 3 次罰鍰上限</div>' +
+                      '<div class="bar-track"><div class="bar-fill" style="width:30%;background:#B86F5B;"></div></div>' +
+                      '<div class="bar-val">30 萬</div>' +
+                    '</div>' +
+                    '<div class="bar-row">' +
+                      '<div class="bar-label">法定上限</div>' +
+                      '<div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--milan-rust);">按次累加</div></div>' +
+                      '<div class="bar-val" style="color:var(--milan-rust);">100 萬</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div style="display:flex;flex-direction:column;gap:14px;">' +
+                    '<div class="card-rust">' +
+                      '<div style="font-size:13px;font-weight:700;color:var(--milan-rust);">第 1 次罰鍰最高 ≈</div>' +
+                      '<div class="kpi-huge" style="margin:6px 0;">2.5 年</div>' +
+                      '<div class="card-text">的全勤扣款節省；未改善按次加碼</div>' +
+                    '</div>' +
+                    '<div class="card">' +
+                      '<h3 class="card-title">罰則之外的隱形成本</h3>' +
+                      '<ul class="clean-list">' +
+                        '<li>第 1 次受罰就公布負責人姓名</li>' +
+                        '<li>故意違反可再加重 0.5～1 倍</li>' +
+                        '<li>補發工資、雇主品牌與招募受損</li>' +
+                      '</ul>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="slide-footer-meta"><span>試算：25 人、每月約 2～3 人被扣 $2,000，年約 6 萬；罰鍰以臺北市基準乙類為例</span><span>05 / 21</span></div>'
+            );
+          }
+        },
+        {
+          id: 6,
+          dark: false,
+          kicker: '02｜維運中斷與重大失誤代價',
+          title: '為了保住 $2,000，可能賠上數百萬',
+          notes: '在維護及營運工作上，風險不在員工請假，而在員工不敢請假。帶病上班一次失誤，伺服器斷線一小時或營運設定錯誤，損失動輒數十萬到數百萬。以 50 萬元保守試算，就是 250 人次的全勤獎金，等於 25 人全公司 10 個月的全勤總額。損失金額依服務每小時營收與玩家補償成本估算。',
+          html: function () {
+            return (
+              '<div class="slide-kicker">02｜維運中斷與重大失誤代價</div>' +
+              '<h2 class="slide-h2">為了保住 $2,000，可能賠上數百萬</h2>' +
+              '<div class="slide-body">' +
+                '<div class="grid-2">' +
+                  '<div class="card">' +
+                    '<span class="tag-pill rust">系統維護</span>' +
+                    '<p class="card-text" style="font-size:15px;margin-top:4px;">維護人員帶病恍惚作業，敲錯一行指令，伺服器斷線 1 小時</p>' +
+                  '</div>' +
+                  '<div class="card">' +
+                    '<span class="tag-pill rust">遊戲營運</span>' +
+                    '<p class="card-text" style="font-size:15px;margin-top:4px;">營運人員帶病處理活動或帳務設定，一次設定錯誤引發玩家補償</p>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="grid-3">' +
+                  '<div class="card-soft" style="text-align:center;">' +
+                    '<div style="font-size:12.5px;font-weight:700;color:var(--text-muted);">全勤獎金</div>' +
+                    '<div class="kpi-huge forest" style="margin-top:6px;">$2,000</div>' +
+                  '</div>' +
+                  '<div class="card-rust" style="text-align:center;">' +
+                    '<div style="font-size:12.5px;font-weight:700;color:var(--milan-rust);">單次事故</div>' +
+                    '<div class="kpi-huge" style="font-size:32px;margin-top:10px;">數十萬～數百萬</div>' +
+                  '</div>' +
+                  '<div class="card-forest" style="text-align:center;">' +
+                    '<div style="font-size:12px;color:rgba(250,247,242,0.8);">以單次事故損失 50 萬元試算</div>' +
+                    '<div class="kpi-huge gold" style="margin:4px 0;">250</div>' +
+                    '<div style="font-size:13px;font-weight:600;color:#FAF7F2;">人次的全勤獎金</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="banner-gold">等於全公司 25 人整整 10 個月的全勤獎金。全勤制度鼓勵的是「人到」，不是「判斷力在線」。</div>' +
+              '</div>' +
+              '<div class="slide-footer-meta"><span>盛欣網絡｜營運治理委員會</span><span>06 / 21</span></div>'
+            );
+          }
+        },
+        {
+          id: 7,
+          dark: false,
+          kicker: '03｜成本中立的結構對調',
+          title: '不加總成本，只換結構',
+          notes: '我們不提「全勤全額直接加到底薪上」，而是把整個薪資總包重新精算：把全勤與原本性質不明、容易被認定為工資的零散津貼整合進本薪，同時用精算模型控制投保級距與加班費基數的增幅，讓雇主法定負擔不暴增，再以合意方式完成換約。',
+          html: function () {
+            return (
+              '<div class="slide-kicker">03｜成本中立的結構對調</div>' +
+              '<h2 class="slide-h2">不加總成本，只換結構</h2>' +
+              '<div class="slide-body">' +
+                '<div class="swap-grid">' +
+                  '<div class="stack-box">' +
+                    '<div class="stack-header">現行薪資總包</div>' +
+                    '<div class="stack-item">底薪</div>' +
+                    '<div class="stack-item rust">全勤獎金 $2,000（扣罰型）</div>' +
+                    '<div class="stack-item rust">零散津貼（性質不明、易生爭議）</div>' +
+                  '</div>' +
+                  '<div class="swap-center">' +
+                    '<div class="swap-pill">總包不變</div>' +
+                    '<div class="swap-arrow">→</div>' +
+                  '</div>' +
+                  '<div class="stack-box">' +
+                    '<div class="stack-header">重整後薪資總包</div>' +
+                    '<div class="stack-item forest">精算後本薪（整合全勤與爭議津貼）</div>' +
+                    '<div class="stack-item gold">績效／專案支援津貼</div>' +
+                    '<div class="stack-item gold">值班代理津貼</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div>' +
+                  '<div style="font-size:12.5px;font-weight:700;color:var(--milan-forest);letter-spacing:0.08em;margin-bottom:8px;">精算三道檢核</div>' +
+                  '<div class="grid-3">' +
+                    '<div class="card-soft"><strong style="color:var(--milan-forest);">投保級距</strong><p class="card-text" style="margin-top:4px;">勞健保、勞退 6% 提繳的增幅</p></div>' +
+                    '<div class="card-soft"><strong style="color:var(--milan-forest);">加班費基數</strong><p class="card-text" style="margin-top:4px;">本薪調整對時薪與加班費的影響</p></div>' +
+                    '<div class="card-soft"><strong style="color:var(--milan-forest);">總包對照</strong><p class="card-text" style="margin-top:4px;">每位員工實質所得不減</p></div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="slide-footer-meta"><span>盛欣網絡｜營運治理委員會</span><span>07 / 21</span></div>'
+            );
+          }
+        },
+        {
+          id: 8,
+          dark: false,
+          kicker: 'COMMON PITFALL',
+          title: '改名「福利金」依然違法，換湯不換藥',
+          notes: '吳總可能會問：那改名叫福利金就好了吧？答案是依然違法。勞基法看實質不看名目；即使硬說是恩惠性給與，員工休特休拿不到錢仍是不利對待；改由福委會發放更容易被認定脫法；若因此沒申報勞健保，還會被以高薪低報處罰，勞保短報保費 4 倍、健保 2 到 4 倍。合法做法是把請假通報時限寫進工作規則，未依規定通報者依獎懲辦法處理，不以扣薪處理，再搭配值班代理津貼補位。',
+          html: function () {
+            return (
+              '<div class="slide-kicker">COMMON PITFALL</div>' +
+              '<h2 class="slide-h2">改名「福利金」依然違法，換湯不換藥</h2>' +
+              '<div class="slide-body">' +
+                '<div class="banner-rust">結論：換名目無法避開法律責任，爭議時反被認定為蓄意規避</div>' +
+                '<div class="grid-4">' +
+                  '<div class="card">' +
+                    '<h3 class="card-title">實質認定</h3>' +
+                    '<p class="card-text">勞基法第 2 條第 3 款：因出勤而給、缺勤即扣、每月發放，就是工資</p>' +
+                    '<div class="risk-arrow">名目無效</div>' +
+                  '</div>' +
+                  '<div class="card">' +
+                    '<h3 class="card-title">不利對待</h3>' +
+                    '<p class="card-text">休特休卻拿不到原可領的金額，依函釋與第 39 條仍屬違法</p>' +
+                    '<div class="risk-arrow">2萬～100萬罰鍰</div>' +
+                  '</div>' +
+                  '<div class="card">' +
+                    '<h3 class="card-title">福委會發放</h3>' +
+                    '<p class="card-text">福利金有法定用途，拿來做個人出勤考核，易被認定為脫法</p>' +
+                    '<div class="risk-arrow">追認為工資</div>' +
+                  '</div>' +
+                  '<div class="card">' +
+                    '<h3 class="card-title">高薪低報</h3>' +
+                    '<p class="card-text">誤以為非工資而未申報勞健保、勞退</p>' +
+                    '<div class="risk-arrow">短報保費 2～4 倍罰</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="banner-forest">真正解法：回歸工資軌道（成本精算）＋ 請假通報時限納入工作規則 ＋ 值班代理津貼補位</div>' +
+              '</div>' +
+              '<div class="slide-footer-meta"><span>盛欣網絡｜營運治理委員會</span><span>08 / 21</span></div>'
+            );
+          }
+        },
+        {
+          id: 9,
+          dark: false,
+          kicker: 'DECISION MATRIX',
+          title: '維持現制 vs. 結構對調',
+          notes: '用一張表給吳總做決策：維持現制的每一項都是潛在負債，結構對調後風險歸零，而總成本中立。',
+          html: function () {
+            return (
+              '<div class="slide-kicker">DECISION MATRIX</div>' +
+              '<h2 class="slide-h2">維持現制 vs. 結構對調</h2>' +
+              '<div class="slide-body">' +
+                '<div class="milan-table-wrap">' +
+                  '<table class="milan-table">' +
+                    '<thead><tr><th>面向</th><th>維持現制</th><th>結構對調</th></tr></thead>' +
+                    '<tbody>' +
+                      '<tr><td class="col-key">勞檢罰鍰曝險</td><td class="col-risk">每次 2萬～100萬，可加重、按次處罰</td><td class="col-good">扣罰名目消失，曝險歸零</td></tr>' +
+                      '<tr><td class="col-key">負責人名譽</td><td class="col-risk">違規即公布公司與負責人姓名</td><td class="col-good">無公布風險</td></tr>' +
+                      '<tr><td class="col-key">維運重大失誤</td><td class="col-risk">鼓勵帶病出勤，失誤機率上升</td><td class="col-good">值班代理補位，安心休養</td></tr>' +
+                      '<tr><td class="col-key">人事總成本</td><td class="col-risk">表面節省，實為延後的風險</td><td class="col-good">精算後總包中立、可預測</td></tr>' +
+                      '<tr><td class="col-key">徵才與留才</td><td class="col-risk">「看得到拿不到」削弱吸引力</td><td class="col-good">底薪更高、薪資更透明</td></tr>' +
+                    '</tbody>' +
+                  '</table>' +
+                '</div>' +
+              '</div>' +
+              '<div class="slide-footer-meta"><span>盛欣網絡｜營運治理委員會</span><span>09 / 21</span></div>'
+            );
+          }
+        },
+        {
+          id: 10,
+          dark: true,
+          kicker: 'PART 2',
+          title: '怎麼改：四維度、五大治理方針',
+          notes: '怎麼改：四維度、五大治理方針：底層架構・系統防呆・合規契約・營運韌性',
+          html: function () {
+            return (
+              '<div class="cover-layout">' +
+                '<div class="cover-top">' +
+                  '<div class="part-number">PART 2</div>' +
+                  '<img src="assets/logo.png" alt="盛欣網絡" class="cover-logo" draggable="false" />' +
+                '</div>' +
+                '<div class="cover-main">' +
+                  '<h1 class="part-title">怎麼改：四維度、五大治理方針</h1>' +
+                  '<p class="part-sub">底層架構・系統防呆・合規契約・營運韌性</p>' +
+                '</div>' +
+                '<div class="cover-meta-line">' +
+                  '<span>盛欣網絡｜營運治理委員會</span>' +
+                  '<span>10 / 21</span>' +
+                '</div>' +
+              '</div>'
+            );
+          }
+        },
+        {
+          id: 11,
+          dark: false,
+          kicker: 'EXECUTIVE SUMMARY',
+          title: '四維度、五大治理方針',
+          notes: '五大方針對應四個維度：01、02 屬於底層薪酬架構；03 是系統防呆；04 是合規契約；05 是營運韌性。其中 HRIS 防呆是讓前兩項能長期落地、不再被各據點變形的關鍵。',
+          html: function () {
+            return (
+              '<div class="slide-kicker">EXECUTIVE SUMMARY</div>' +
+              '<h2 class="slide-h2">四維度、五大治理方針</h2>' +
+              '<div class="slide-body">' +
+                '<div class="grid-5">' +
+                  '<div class="card"><div class="num-badge">01</div><h3 class="card-title">薪資架構</h3><p class="card-text">全勤併本薪，回歸勞務對價</p><span class="tag-pill" style="margin-top:auto;">底層架構</span></div>' +
+                  '<div class="card"><div class="num-badge">02</div><h3 class="card-title">激勵機制</h3><p class="card-text">懲罰型轉為正向成果導向</p><span class="tag-pill" style="margin-top:auto;">底層架構</span></div>' +
+                  '<div class="card" style="border-color:var(--milan-gold);"><div class="num-badge">03</div><h3 class="card-title">HRIS 防呆</h3><p class="card-text">最低工資閘道與集團集中治理</p><span class="tag-pill gold" style="margin-top:auto;">系統防呆</span></div>' +
+                  '<div class="card"><div class="num-badge">04</div><h3 class="card-title">合意程序</h3><p class="card-text">工作規則修訂的法律防火牆</p><span class="tag-pill" style="margin-top:auto;">合規契約</span></div>' +
+                  '<div class="card"><div class="num-badge">05</div><h3 class="card-title">營運韌性</h3><p class="card-text">維護及營運人員的值班代理</p><span class="tag-pill" style="margin-top:auto;">營運韌性</span></div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="slide-footer-meta"><span>盛欣網絡｜營運治理委員會</span><span>11 / 21</span></div>'
+            );
+          }
+        },
+        {
+          id: 12,
+          dark: false,
+          kicker: '01｜薪資架構回歸勞務對價',
+          title: '全勤併本薪：把爭議名目轉為穩定底薪',
+          notes: '全勤獎金併入底薪後，員工實質薪資不變，但扣罰名目消失。兩個執行重點：一是加班費時薪基準固定；二是經常性工資增加，勞健保與勞退級距要同步調整，避免短報。',
+          html: function () {
+            return (
+              '<div class="slide-kicker">01｜薪資架構回歸勞務對價</div>' +
+              '<h2 class="slide-h2">全勤併本薪：把爭議名目轉為穩定底薪</h2>' +
+              '<div class="slide-body">' +
+                '<div class="swap-grid">' +
+                  '<div class="card-rust">' +
+                    '<div class="stack-header" style="color:var(--milan-rust);">調整前</div>' +
+                    '<h3 class="card-title" style="color:var(--milan-rust);margin-bottom:6px;">底薪 ＋ 全勤獎金 $2,000</h3>' +
+                    '<p class="card-text">請一天假就扣全勤，「看得到拿不到」，加班費時薪基數易生爭議</p>' +
+                  '</div>' +
+                  '<div class="swap-center"><div class="swap-arrow">→</div></div>' +
+                  '<div class="card-forest">' +
+                    '<div class="stack-header" style="color:var(--milan-gold);">調整後</div>' +
+                    '<h3 class="card-title" style="margin-bottom:6px;">底薪（含原 $2,000）</h3>' +
+                    '<p class="card-text">實質薪資無減損、薪資更透明，徵才吸引力提升</p>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="grid-3">' +
+                  '<div class="card">' +
+                    '<span class="tag-pill">執行配套</span>' +
+                    '<h3 class="card-title">時薪基準標準化</h3>' +
+                    '<p class="card-text">加班費計算底數固定，消除「扣全勤致時薪基數爭議」的勞檢風險</p>' +
+                  '</div>' +
+                  '<div class="card">' +
+                    '<span class="tag-pill">執行配套</span>' +
+                    '<h3 class="card-title">投保級距同步核校</h3>' +
+                    '<p class="card-text">併入底薪屬經常性工資，同步檢視勞保、健保、勞退提繳級距</p>' +
+                  '</div>' +
+                  '<div class="card-soft" style="text-align:center;justify-content:center;display:flex;flex-direction:column;">' +
+                    '<div style="font-size:12px;font-weight:700;color:var(--text-muted);">治理效益</div>' +
+                    '<div class="kpi-huge forest" style="margin:4px 0;">0</div>' +
+                    '<div style="font-size:14px;font-weight:700;color:var(--milan-forest);">負向扣罰名目</div>' +
+                    '<p class="card-text" style="font-size:12px;margin-top:4px;">爭議名目轉化為穩定本薪，消除扣罰心理</p>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="slide-footer-meta"><span>盛欣網絡｜營運治理委員會</span><span>12 / 21</span></div>'
+            );
+          }
+        },
+        {
+          id: 13,
+          dark: false,
+          kicker: '02｜激勵機制轉型',
+          title: '從「防範少來一天」到「產出高質量價值」',
+          notes: '激勵機制不再懲罰缺席，而是獎勵成果。兩種落地模式：KPI/OKR 結算的績效獎金，以及在旺季或版本更新週配合衝刺者的專案支援津貼。',
+          html: function () {
+            return (
+              '<div class="slide-kicker">02｜激勵機制轉型</div>' +
+              '<h2 class="slide-h2">從「防範少來一天」到「產出高質量價值」</h2>' +
+              '<div class="slide-body">' +
+                '<div class="grid-2">' +
+                  '<div class="card-rust">' +
+                    '<span class="tag-pill rust">舊思維</span>' +
+                    '<h3 class="card-title" style="color:var(--milan-rust);margin-top:4px;">懲罰型</h3>' +
+                    '<p class="card-text">管理焦點在出勤缺失：缺一天就扣，鼓勵「人到就好」</p>' +
+                  '</div>' +
+                  '<div class="card-forest">' +
+                    '<span class="tag-pill gold" style="background:rgba(200,169,106,0.22);color:var(--milan-gold);">新思維</span>' +
+                    '<h3 class="card-title" style="margin-top:4px;">成果導向</h3>' +
+                    '<p class="card-text">管理焦點在價值產出：做到成果就給，鼓勵主動支援</p>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="grid-2">' +
+                  '<div class="card">' +
+                    '<div style="display:flex;align-items:center;gap:10px;"><span class="step-circle">A</span><h3 class="card-title">績效激勵 KPI / OKR</h3></div>' +
+                    '<p class="card-text">以業務交付、專案里程碑或季度 KPI 達成率結算獎金</p>' +
+                  '</div>' +
+                  '<div class="card">' +
+                    '<div style="display:flex;align-items:center;gap:10px;"><span class="step-circle">B</span><h3 class="card-title">專案支援津貼</h3></div>' +
+                    '<p class="card-text">旺季、大版本更新週完全配合衝刺或主動支援異常輪值者，以正向加給發放</p>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="slide-footer-meta"><span>盛欣網絡｜營運治理委員會</span><span>13 / 21</span></div>'
+            );
+          }
+        },
+        {
+          id: 14,
+          dark: false,
+          kicker: '03｜HRIS 系統內控防呆',
+          title: '把法遵寫進系統：自動合規檢核邏輯',
+          notes: '系統是讓治理長期有效的關鍵。在批次核薪前設強制檢查點，一旦扣款後低於基本工資，系統直接阻擋。法定免扣假別鎖死不可扣款。集團層級則統一薪酬政策與主數據，避免各據點自創扣款規則。',
+          html: function () {
+            return (
+              '<div class="slide-kicker">03｜HRIS 系統內控防呆</div>' +
+              '<h2 class="slide-h2">把法遵寫進系統：自動合規檢核邏輯</h2>' +
+              '<div class="slide-body">' +
+                '<div class="pipeline">' +
+                  '<div class="pipe-node">出勤資料</div>' +
+                  '<div class="pipe-arrow">→</div>' +
+                  '<div class="pipe-node">扣款計算</div>' +
+                  '<div class="pipe-arrow">→</div>' +
+                  '<div class="pipe-node gate">最低工資閘道<small>Hard Stop Gate</small></div>' +
+                  '<div class="pipe-arrow">→</div>' +
+                  '<div class="pipe-node">核薪發放</div>' +
+                '</div>' +
+                '<div class="banner-rust" style="text-align:center;">總額低於基本工資或法定底限 → 即時告警並阻擋核薪</div>' +
+                '<div class="grid-2">' +
+                  '<div class="card">' +
+                    '<h3 class="card-title">法條相容性矩陣：鎖定不可關聯出勤扣款</h3>' +
+                    '<div class="leave-pills">' +
+                      '<span class="leave-pill">特休</span>' +
+                      '<span class="leave-pill">產檢</span>' +
+                      '<span class="leave-pill">安胎</span>' +
+                      '<span class="leave-pill">陪產</span>' +
+                      '<span class="leave-pill">公傷病</span>' +
+                    '</div>' +
+                    '<p class="card-text" style="margin-top:6px;">系統內建法定免扣項目邏輯，各據點無法手動關聯扣款</p>' +
+                  '</div>' +
+                  '<div class="card-forest">' +
+                    '<h3 class="card-title">集團多據點集中化治理</h3>' +
+                    '<p class="card-text">設立中央薪酬政策（Global Payroll Policy），子公司、各部門、外包單位不可自行發明「土製扣款規則」</p>' +
+                    '<div style="margin-top:auto;padding-top:10px;border-top:1px solid rgba(200,169,106,0.3);color:var(--milan-gold);font-weight:700;font-size:13.5px;letter-spacing:0.06em;">政策集中・營運分權・數據統一</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="slide-footer-meta"><span>盛欣網絡｜營運治理委員會</span><span>14 / 21</span></div>'
+            );
+          }
+        },
+        {
+          id: 15,
+          dark: false,
+          kicker: '04｜契約與工作規則修訂',
+          title: '程序正義：建立法律風險防火牆',
+          notes: '雖然變更對員工有利，仍建議走完三步：勞資會議通過、送勞工局核備、取得全員書面或數位簽章合意，完成契約合意變更。實際程序細節請以最新法規與主管機關要求為準。',
+          html: function () {
+            return (
+              '<div class="slide-kicker">04｜契約與工作規則修訂</div>' +
+              '<h2 class="slide-h2">程序正義：建立法律風險防火牆</h2>' +
+              '<div class="slide-body">' +
+                '<p class="card-text" style="font-size:15px;">全勤併本薪實質對員工更有利，但形式上取消既有名目，仍需落實合意程序，防範「不利益變更」爭議。</p>' +
+                '<div class="grid-3">' +
+                  '<div class="card">' +
+                    '<span class="step-circle">1</span>' +
+                    '<h3 class="card-title">勞資會議</h3>' +
+                    '<p class="card-text">通過新版工作規則修訂案</p>' +
+                  '</div>' +
+                  '<div class="card">' +
+                    '<span class="step-circle">2</span>' +
+                    '<h3 class="card-title">主管機關核備</h3>' +
+                    '<p class="card-text">送地方勞工局報備核備</p>' +
+                  '</div>' +
+                  '<div class="card">' +
+                    '<span class="step-circle">3</span>' +
+                    '<h3 class="card-title">全員書面合意</h3>' +
+                    '<p class="card-text">合意書／換約通知，紙本或 HR Portal 數位簽章</p>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="banner-gold">' +
+                  '<div style="font-size:11.5px;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:4px;">合意書關鍵文字</div>' +
+                  '「原全勤獎金 $2,000 完全計入底薪，實質薪資無減損」' +
+                '</div>' +
+              '</div>' +
+              '<div class="slide-footer-meta"><span>盛欣網絡｜營運治理委員會</span><span>15 / 21</span></div>'
+            );
+          }
+        },
+        {
+          id: 16,
+          dark: false,
+          kicker: '05｜維護及營運團隊韌性',
+          title: '讓人安心休息，讓補位者拿實質報酬',
+          notes: '在維護及營運工作上，全勤獎金反而是營運風險：員工抱病上班，判斷力下降、甚至傳染給團隊。解法是把值班代理制度化，讓請假的人安心休息、代理的人領到值班代理津貼，達成零中斷。',
+          html: function () {
+            return (
+              '<div class="slide-kicker">05｜維護及營運團隊韌性</div>' +
+              '<h2 class="slide-h2">讓人安心休息，讓補位者拿實質報酬</h2>' +
+              '<div class="slide-body">' +
+                '<div class="grid-2">' +
+                  '<div class="card-rust">' +
+                    '<span class="tag-pill rust">風險：為了全勤抱病出勤</span>' +
+                    '<div style="margin-top:8px;"><strong style="color:var(--milan-rust);font-size:13px;">適用人員</strong><p class="card-text">系統維護人員、遊戲營運人員</p></div>' +
+                    '<div style="margin-top:8px;"><strong style="color:var(--milan-rust);font-size:13px;">可能後果</strong>' +
+                      '<ul class="clean-list" style="margin-top:4px;">' +
+                        '<li>判斷力下降，引發服務中斷或重大失誤</li>' +
+                        '<li>傳染給團隊，擴大人力缺口</li>' +
+                        '<li>破窗效應，隱匿病情成常態</li>' +
+                      '</ul>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="card-forest" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">' +
+                    '<div>' +
+                      '<span class="tag-pill gold" style="background:rgba(200,169,106,0.22);color:var(--milan-gold);">機制：值班代理制度化</span>' +
+                      '<p class="card-text" style="font-size:15px;margin-top:12px;">建立 On-Call / Standby 值班代理制度；有人突發因病請假，由代理人員補位並領「值班代理津貼」</p>' +
+                    '</div>' +
+                    '<div style="padding:16px;border-radius:8px;background:rgba(255,255,255,0.08);border:1px solid rgba(200,169,106,0.35);text-align:center;">' +
+                      '<div class="kpi-huge gold" style="font-size:34px;">Zero Outage</div>' +
+                      '<div style="font-size:13.5px;color:#FAF7F2;margin-top:4px;">目標：100% 營運不中斷</div>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="slide-footer-meta"><span>盛欣網絡｜營運治理委員會</span><span>16 / 21</span></div>'
+            );
+          }
+        },
+        {
+          id: 17,
+          dark: false,
+          kicker: 'CONTROL POINTS',
+          title: '落地關鍵控制節點總覽',
+          notes: '最後總覽五個方針各自的控制節點，可作為專案推進與稽核的檢查清單。',
+          html: function () {
+            return (
+              '<div class="slide-kicker">CONTROL POINTS</div>' +
+              '<h2 class="slide-h2">落地關鍵控制節點總覽</h2>' +
+              '<div class="slide-body">' +
+                '<div class="milan-table-wrap">' +
+                  '<table class="milan-table">' +
+                    '<thead><tr><th style="width:28%;">治理方針</th><th>關鍵控制節點</th></tr></thead>' +
+                    '<tbody>' +
+                      '<tr><td class="col-key">01 薪資架構</td><td>時薪基準固定、投保級距同步核校</td></tr>' +
+                      '<tr><td class="col-key">02 激勵機制</td><td>KPI/OKR 結算規則、專案支援津貼發放條件</td></tr>' +
+                      '<tr><td class="col-key">03 HRIS 防呆</td><td>最低工資 Hard Stop、法定免扣矩陣、中央薪酬政策</td></tr>' +
+                      '<tr><td class="col-key">04 合意程序</td><td>勞資會議 → 勞工局核備 → 全員合意書</td></tr>' +
+                      '<tr><td class="col-key">05 營運韌性</td><td>On-Call 值班代理排班與值班代理津貼</td></tr>' +
+                    '</tbody>' +
+                  '</table>' +
+                '</div>' +
+              '</div>' +
+              '<div class="slide-footer-meta"><span>盛欣網絡｜營運治理委員會</span><span>17 / 21</span></div>'
+            );
+          }
+        },
+        {
+          id: 18,
+          dark: false,
+          kicker: 'ASK',
+          title: '請吳總核准啟動三階段推進',
+          notes: '今天只請吳總做一個低風險決定：先核准精算。精算結果會清楚呈現每位員工總包、雇主負擔增幅，吳總看完數字再決定是否全面換約。',
+          html: function () {
+            return (
+              '<div class="slide-kicker">ASK</div>' +
+              '<h2 class="slide-h2">請吳總核准啟動三階段推進</h2>' +
+              '<div class="slide-body">' +
+                '<div class="grid-3">' +
+                  '<div class="card">' +
+                    '<div style="display:flex;align-items:center;gap:10px;"><span class="step-circle">1</span><span class="tag-pill gold">階段一</span></div>' +
+                    '<h3 class="card-title">精算與試算</h3>' +
+                    '<p class="card-text">以實際出勤與薪資資料建立成本中立模型，產出每人總包對照</p>' +
+                  '</div>' +
+                  '<div class="card">' +
+                    '<div style="display:flex;align-items:center;gap:10px;"><span class="step-circle">2</span><span class="tag-pill">階段二</span></div>' +
+                    '<h3 class="card-title">合規換約</h3>' +
+                    '<p class="card-text">勞資會議通過工作規則 → 送勞工局核備 → 全員書面或數位合意</p>' +
+                  '</div>' +
+                  '<div class="card">' +
+                    '<div style="display:flex;align-items:center;gap:10px;"><span class="step-circle">3</span><span class="tag-pill">階段三</span></div>' +
+                    '<h3 class="card-title">系統與排班</h3>' +
+                    '<p class="card-text">HRIS 防呆上線；維護及營運建立 On-Call 值班代理津貼</p>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="card-forest">' +
+                  '<div style="font-size:12px;letter-spacing:0.12em;color:var(--milan-gold);font-weight:700;margin-bottom:6px;">今天的決策</div>' +
+                  '<div style="font-size:17px;font-weight:700;line-height:1.5;color:#FAF7F2;">核准啟動階段一精算；以維護及營運團隊為優先試點，精算結果回報後再決定全面換約</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="slide-footer-meta"><span>盛欣網絡｜營運治理委員會</span><span>18 / 21</span></div>'
+            );
+          }
+        },
+        {
+          id: 19,
+          dark: false,
+          kicker: 'HR ACTION LIST',
+          title: '人資主管行動清單',
+          notes: '人資主管依階段推進九項工作；階段一完成後先回報吳總，通過決策點才進入階段二。',
+          html: function () {
+            return (
+              '<div class="slide-kicker">HR ACTION LIST</div>' +
+              '<h2 class="slide-h2">人資主管行動清單</h2>' +
+              '<div class="slide-body">' +
+                '<div class="grid-3">' +
+                  '<div class="card">' +
+                    '<span class="tag-pill gold">階段一</span>' +
+                    '<ul class="clean-list" style="margin-top:6px;">' +
+                      '<li>調取近 12 個月出勤、請假與薪資明細</li>' +
+                      '<li>盤點津貼名目，標出易被認定為工資者</li>' +
+                      '<li>與財務建立精算模型與每人總包對照</li>' +
+                    '</ul>' +
+                  '</div>' +
+                  '<div class="card">' +
+                    '<span class="tag-pill">階段二</span>' +
+                    '<ul class="clean-list" style="margin-top:6px;">' +
+                      '<li>準備工作規則修訂草案與合意書</li>' +
+                      '<li>召開勞資會議，通過後送勞工局核備</li>' +
+                      '<li>完成全員書面或數位簽章合意</li>' +
+                    '</ul>' +
+                  '</div>' +
+                  '<div class="card">' +
+                    '<span class="tag-pill">階段三</span>' +
+                    '<ul class="clean-list" style="margin-top:6px;">' +
+                      '<li>與資訊設定 HRIS 最低工資閘道與免扣矩陣</li>' +
+                      '<li>與營運制定 On-Call 值班代理津貼</li>' +
+                      '<li>發布集團中央薪酬政策</li>' +
+                    '</ul>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="slide-footer-meta"><span>盛欣網絡｜營運治理委員會</span><span>19 / 21</span></div>'
+            );
+          }
+        },
+        {
+          id: 20,
+          dark: false,
+          kicker: 'APPENDIX',
+          title: '法規依據與試算假設',
+          notes: '附錄供人資主管查核法源；吳總若追問法條，以此頁回答。',
+          html: function () {
+            return (
+              '<div class="slide-kicker">APPENDIX</div>' +
+              '<h2 class="slide-h2">法規依據與試算假設</h2>' +
+              '<div class="slide-body">' +
+                '<div class="milan-table-wrap">' +
+                  '<table class="milan-table" style="font-size:12.5px;">' +
+                    '<thead><tr><th>事項</th><th>依據</th><th>重點</th></tr></thead>' +
+                    '<tbody>' +
+                      '<tr><td class="col-key">特休不得扣全勤</td><td>內政部 74.5.24 台內勞字第 317449 號函</td><td>特休期間不應視為缺勤而影響全勤獎金</td></tr>' +
+                      '<tr><td class="col-key">罰鍰與加重</td><td>勞基法第 79 條第 1 項第 1 款、第 4 項</td><td>2萬～100萬元；可加重至最高額二分之一</td></tr>' +
+                      '<tr><td class="col-key">公布負責人姓名</td><td>勞基法第 80 條之 1</td><td>經處罰鍰者，應公布事業單位與負責人姓名</td></tr>' +
+                      '<tr><td class="col-key">病假扣全勤上限</td><td>勞工請假規則第 9 條</td><td>僅得按病假日數比例扣發</td></tr>' +
+                      '<tr><td class="col-key">不得低於基本工資</td><td>勞委會 77.7.26 台勞動二字第 14423 號函</td><td>HRIS 最低工資 Hard Stop 的法源</td></tr>' +
+                      '<tr><td class="col-key">工資看實質</td><td>勞基法第 2 條第 3 款</td><td>任何名義之經常性給與均屬工資</td></tr>' +
+                      '<tr><td class="col-key">高薪低報</td><td>勞保條例第 72 條第 3 項；健保法第 89 條</td><td>勞保短報保費 4 倍；健保 2～4 倍</td></tr>' +
+                    '</tbody>' +
+                  '</table>' +
+                '</div>' +
+                '<div class="card-soft" style="font-size:12px;line-height:1.55;color:var(--text-muted);">' +
+                  '試算假設：員工 25 人、每月約 2～3 人被扣全勤 $2,000（年約 6 萬元）；罰鍰級距以臺北市裁罰基準乙類為例；單次事故損失以 50 萬元計。數字為示意，提案前以公司實際資料重算；法規細節以最新法令及主管機關函釋為準。' +
+                '</div>' +
+              '</div>' +
+              '<div class="slide-footer-meta"><span>盛欣網絡｜營運治理委員會</span><span>20 / 21</span></div>'
+            );
+          }
+        },
+        {
+          id: 21,
+          dark: true,
+          kicker: 'CLOSING',
+          title: 'Thank you',
+          notes: '結語：這不是多花錢做福利，而是用同樣的錢，把不可控的風險換成可預測的成本。',
+          html: function () {
+            return (
+              '<div class="cover-layout">' +
+                '<div class="cover-top">' +
+                  '<div class="slide-kicker">THANK YOU</div>' +
+                  '<img src="assets/logo.png" alt="盛欣網絡" class="cover-logo" draggable="false" />' +
+                '</div>' +
+                '<div class="cover-main">' +
+                  '<h1 class="cover-title">Thank you</h1>' +
+                  '<p class="cover-subtitle">零增長總成本，經營層風險控制</p>' +
+                  '<p class="cover-desc">營運治理委員會｜盛欣網絡</p>' +
+                '</div>' +
+                '<div style="padding-top:16px;border-top:1px solid rgba(200,169,106,0.35);font-size:11.5px;line-height:1.65;color:rgba(250,247,242,0.72);">' +
+                  '<div>來源：勞動基準法第 38、39、79、80-1 條；內政部 74.5.24 台內勞字第 317449 號函；臺北市違反勞基法事件統一裁罰基準｜內容權利歸原權利人</div>' +
+                  '<div>試算數字為示意，實際以公司資料重算；法規細節以最新法令及主管機關函釋為準</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }
+        }
+      ];
+
+      var currentIndex = 0;
+      var slideFrame = document.getElementById('slideFrame');
+      var slideContent = document.getElementById('slideContent');
+      var slideCounter = document.getElementById('slideCounter');
+      var progressFill = document.getElementById('progressFill');
+      var progressTrack = document.getElementById('progressTrack');
+      var notesPanel = document.getElementById('notesPanel');
+      var notesText = document.getElementById('notesText');
+      var btnPrev = document.getElementById('btnPrev');
+      var btnNext = document.getElementById('btnNext');
+      var btnNotes = document.getElementById('btnNotes');
+      var btnOverview = document.getElementById('btnOverview');
+      var btnFullscreen = document.getElementById('btnFullscreen');
+      var overviewModal = document.getElementById('overviewModal');
+      var overviewGrid = document.getElementById('overviewGrid');
+      var btnCloseOverview = document.getElementById('btnCloseOverview');
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2200);
+      }
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function renderSlide(idx) {
+        if (idx < 0) idx = 0;
+        if (idx >= SLIDES.length) idx = SLIDES.length - 1;
+        currentIndex = idx;
+        var s = SLIDES[currentIndex];
+        slideFrame.classList.toggle('theme-dark', !!s.dark);
+        slideContent.innerHTML = s.html();
+        notesText.textContent = s.notes || '';
+        slideCounter.textContent = pad2(currentIndex + 1) + ' / ' + pad2(SLIDES.length);
+        var pct = ((currentIndex + 1) / SLIDES.length) * 100;
+        progressFill.style.width = pct.toFixed(2) + '%';
+        progressTrack.setAttribute('aria-valuenow', String(currentIndex + 1));
+        btnPrev.disabled = currentIndex === 0;
+        btnNext.disabled = currentIndex === SLIDES.length - 1;
+        try {
+          history.replaceState(null, '', '#slide-' + (currentIndex + 1));
+        } catch (e) {}
+        window.scrollTo(0, 0);
+      }
+
+      function buildOverview() {
+        overviewGrid.innerHTML = '';
+        SLIDES.forEach(function (s, i) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ov-card' + (s.dark ? ' dark' : '') + (i === currentIndex ? ' current' : '');
+          btn.innerHTML =
+            '<span class="ov-num">SLIDE ' + pad2(i + 1) + '</span>' +
+            '<span class="ov-title">' + s.title + '</span>' +
+            '<span class="ov-kicker">' + s.kicker + '</span>';
+          btn.addEventListener('click', function () {
+            renderSlide(i);
+            closeOverview();
+          });
+          overviewGrid.appendChild(btn);
+        });
+      }
+
+      function openOverview() {
+        buildOverview();
+        overviewModal.classList.add('open');
+      }
+
+      function closeOverview() {
+        overviewModal.classList.remove('open');
+      }
+
+      btnPrev.addEventListener('click', function () {
+        renderSlide(currentIndex - 1);
+      });
+      btnNext.addEventListener('click', function () {
+        renderSlide(currentIndex + 1);
+      });
+      btnNotes.addEventListener('click', function () {
+        var open = notesPanel.classList.toggle('open');
+        btnNotes.classList.toggle('active', open);
+      });
+      btnOverview.addEventListener('click', openOverview);
+      btnCloseOverview.addEventListener('click', closeOverview);
+      overviewModal.addEventListener('click', function (e) {
+        if (e.target === overviewModal) closeOverview();
+      });
+
+      btnFullscreen.addEventListener('click', function () {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(function () {});
+          }
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+          }
+        }
+      });
+
+      // Strict View-Only Protections (Anti-Copy / Anti-Save / Anti-Print)
+      document.addEventListener('contextmenu', function (e) {
+        e.preventDefault();
+        showToast('本簡報僅供線上檢視，不提供下載或複製');
+      });
+      document.addEventListener('copy', function (e) {
+        e.preventDefault();
+        showToast('本簡報已鎖定僅供線上檢視');
+      });
+      document.addEventListener('cut', function (e) {
+        e.preventDefault();
+      });
+      document.addEventListener('dragstart', function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        var key = (e.key || '').toLowerCase();
+        if ((e.metaKey || e.ctrlKey) && (key === 'p' || key === 's' || key === 'c' || key === 'u')) {
+          e.preventDefault();
+          showToast('本簡報僅供線上檢視，禁止列印或下載');
+          return;
+        }
+        if (overviewModal.classList.contains('open')) {
+          if (e.key === 'Escape' || key === 'g') {
+            closeOverview();
+          }
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          renderSlide(currentIndex + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          renderSlide(currentIndex - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          renderSlide(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          renderSlide(SLIDES.length - 1);
+        } else if (key === 'g') {
+          openOverview();
+        } else if (key === 'n') {
+          var open = notesPanel.classList.toggle('open');
+          btnNotes.classList.toggle('active', open);
+        } else if (key === 'f') {
+          btnFullscreen.click();
+        }
+      });
+
+      // Touch swipe navigation for mobile
+      var touchStartX = 0;
+      var touchStartY = 0;
+      slideFrame.addEventListener('touchstart', function (e) {
+        if (!e.touches || !e.touches[0]) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      slideFrame.addEventListener('touchend', function (e) {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        var dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) renderSlide(currentIndex + 1);
+          else renderSlide(currentIndex - 1);
+        }
+      }, { passive: true });
+
+      // Init from URL hash if present
+      var m = (window.location.hash || '').match(/^#slide-(\d+)$/);
+      var startIdx = m ? Math.max(0, Math.min(SLIDES.length - 1, parseInt(m[1], 10) - 1)) : 0;
+      renderSlide(startIdx);
+    })();
+  </script>
+</body>
+</html>
