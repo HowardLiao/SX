@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>工作盤點與代理人制度啟動專區 (002)｜盛欣、盛碁科技網絡</title>
+  <meta name="description" content="日常工作 × 創造性工作 × 啟發性工作｜25 人實名編制工作盤點、代理人矩陣與內控職責分離（SoD）落地方案" />
+  <meta property="og:title" content="工作盤點與代理人制度啟動專區｜盛欣、盛碁科技網絡" />
+  <meta property="og:description" content="讓同仁安心休假 × AI 減壓日常工作 × 強化組織營運韌性｜含 Excel 盤點矩陣表與 Word 公告說明" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #FAF7F2;
+      --bg-surface: #F2EEE8;
+      --bg-card: #FFFFFF;
+      --border-stone: #E5DED3;
+      --text-ink: #2B2B2B;
+      --text-muted: #6B6359;
+      --milan-forest: #2F4538;
+      --milan-forest-dark: #223329;
+      --milan-sage: #3E5848;
+      --milan-gold: #C8A96A;
+      --milan-gold-soft: #F6EFE0;
+      --milan-rust: #9C5B4A;
+      --milan-rust-soft: #FCE8E6;
+      --milan-amber-soft: #FEF3C7;
+      --milan-amber-txt: #92400E;
+      --milan-green-soft: #E6F4EA;
+      --milan-green-txt: #1E6B3A;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 4px 18px rgba(34, 51, 41, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-canvas);
+      color: var(--text-ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--milan-forest-dark);
+      color: #FAF7F2;
+      border-bottom: 1px solid rgba(200, 169, 106, 0.3);
+      padding: 11px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--milan-gold);
+      flex-shrink: 0;
+    }
+    .topbar-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--milan-gold);
+      background: rgba(200, 169, 106, 0.14);
+      border: 1px solid rgba(200, 169, 106, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--milan-forest-dark) 0%, var(--milan-forest) 100%);
+      color: #FAF7F2;
+      border-radius: var(--radius-lg);
+      padding: 30px 28px;
+      box-shadow: 0 12px 32px rgba(34, 51, 41, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--milan-gold);
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.3;
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+    .hero-sub {
+      font-size: 14.5px;
+      color: rgba(250, 247, 242, 0.88);
+      margin: 0 0 22px;
+      max-width: 780px;
+    }
+
+    /* Download / Action Bar */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-gold {
+      background: var(--milan-gold);
+      color: #1F2B24;
+    }
+    .btn-gold:hover { background: #d4b678; }
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.10);
+      color: #FAF7F2;
+      border-color: rgba(200, 169, 106, 0.45);
+    }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.18); }
+    .btn-forest {
+      background: var(--milan-forest);
+      color: #FAF7F2;
+    }
+    .btn-forest:hover { background: var(--milan-sage); }
+
+    /* KPI Bento */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(200, 169, 106, 0.25);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--milan-gold);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .kpi-label {
+      font-size: 12.5px;
+      color: rgba(250, 247, 242, 0.85);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 18px;
+      border-bottom: 1px solid var(--border-stone);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-stone);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      border-color: var(--milan-forest);
+      color: var(--milan-forest);
+    }
+    .tab-btn.active {
+      background: var(--milan-forest);
+      color: #FAF7F2;
+      border-color: var(--milan-forest);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--milan-forest);
+      margin: 0;
+    }
+
+    /* Callout */
+    .callout {
+      background: var(--milan-gold-soft);
+      border-left: 4px solid var(--milan-forest);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .callout-rust {
+      background: var(--milan-rust-soft);
+      border-left-color: var(--milan-rust);
+    }
+    .callout strong { color: var(--milan-forest); }
+    .callout-rust strong { color: var(--milan-rust); }
+
+    /* Memo Box */
+    .memo-box {
+      background: var(--bg-canvas);
+      border: 1px dashed var(--milan-gold);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      white-space: pre-wrap;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-ink);
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .cat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-stone);
+      border-top: 4px solid var(--milan-forest);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+    .cat-card.creative { border-top-color: var(--milan-gold); }
+    .cat-card.inspirational { border-top-color: var(--milan-rust); }
+    .cat-card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--milan-forest);
+    }
+    .pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+    .pill-forest { background: rgba(47,69,56,0.1); color: var(--milan-forest); }
+    .pill-gold { background: var(--milan-gold-soft); color: #7C5B1B; }
+    .pill-red { background: var(--milan-rust-soft); color: #A5281B; }
+    .pill-yel { background: var(--milan-amber-soft); color: var(--milan-amber-txt); }
+    .pill-grn { background: var(--milan-green-soft); color: var(--milan-green-txt); }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .filter-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-stone);
+      color: var(--text-ink);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .filter-pill.active {
+      background: var(--milan-forest);
+      color: #fff;
+      border-color: var(--milan-forest);
+    }
+    .search-input {
+      padding: 7px 12px;
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-family: inherit;
+      min-width: 220px;
+      background: #fff;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 680px;
+    }
+    th {
+      background: var(--milan-forest);
+      color: #FAF7F2;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-stone);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: var(--bg-canvas); }
+    tr.highlight-row td { background: var(--milan-gold-soft); }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      background: var(--bg-canvas);
+      cursor: pointer;
+    }
+    .check-item input {
+      margin-top: 4px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--milan-forest);
+      flex-shrink: 0;
+    }
+    .check-item.done {
+      opacity: 0.68;
+      text-decoration: line-through;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--milan-forest-dark);
+      color: #FAF7F2;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid var(--milan-gold);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-stone);
+    }
+
+    @media (max-width: 860px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .hero { padding: 22px 18px; }
+      .container { padding: 16px 14px 48px; }
+      .topbar { padding: 10px 14px; }
+    }
+
+    @media print {
+      .topbar, .tabs, .action-bar, .filter-bar, .toast { display: none !important; }
+      .panel { display: block !important; page-break-inside: avoid; }
+      body { background: #fff; }
+      .hero { background: #2F4538 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="topbar-title">盛欣、盛碁科技網絡｜工作盤點與代理人制度 (002)</span>
+    </div>
+    <span class="topbar-badge">內部治理專區</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-kicker">SHENGXIN GOVERNANCE &amp; RESILIENCE · 002</div>
+      <h1>工作盤點與代理人制度啟動專區</h1>
+      <p class="hero-sub">
+        以「日常工作 × 創造性工作 × 啟發性工作」三維度全面盤點 25 人編制核心職務，建立可實戰演練的代理人體系、導入 AI 減壓日常負荷，並嚴守內控職責分離（SoD）紅線。
+      </p>
+
+      <div class="action-bar">
+        <a class="btn btn-gold" href="assets/盛欣_工作盤點與代理人矩陣表.xlsx" download>
+          ⬇ 下載 Excel 盤點矩陣表 (.xlsx)
+        </a>
+        <a class="btn btn-outline-light" href="assets/盛欣_工作盤點與代理人制度_公告與填寫說明.docx" download>
+          ⬇ 下載 Word 公告與填寫說明 (.docx)
+        </a>
+        <button type="button" class="btn btn-outline-light" id="btnCopyHero">
+          📋 一鍵複製 LINE／Email 公告稿
+        </button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">25 人</div>
+          <div class="kpi-label">全編制實名預填與自動彙總</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">3 維分類</div>
+          <div class="kpi-label">日常／創造性／啟發性分層代理</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">RTO &amp; L2</div>
+          <div class="kpi-label">紅燈斷鏈預警與半天實戰演練</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">3 週落地</div>
+          <div class="kpi-label">自填 ➔ 主管初審 ➔ 跨部校準</div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="專區頁籤">
+      <button type="button" class="tab-btn active" data-tab="memo" role="tab" aria-selected="true">1. 公告稿與填寫指引</button>
+      <button type="button" class="tab-btn" data-tab="categories" role="tab" aria-selected="false">2. 三類工作與各部實例</button>
+      <button type="button" class="tab-btn" data-tab="roster" role="tab" aria-selected="false">3. 25 人編制與代理人架構</button>
+      <button type="button" class="tab-btn" data-tab="rollout" role="tab" aria-selected="false">4. 三週推動節奏與演練檢核</button>
+    </nav>
+
+    <!-- TAB 1: Announcement & Guide -->
+    <section id="panel-memo" class="panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="sec-title">給盛欣全體同仁的內部公告稿（可直接貼上 LINE 群組或 Email）</h2>
+          <button type="button" class="btn btn-forest" id="btnCopyMemo">📋 複製公告純文字</button>
+        </div>
+        <div class="memo-box" id="memoText">各位盛欣、盛碁的夥伴大家好：
+
+為了讓大家未來都能「安心休假（休假不必一直回訊息）」，同時找出團隊最耗時的例行作業、優先導入 AI 與自動化工具幫大家減壓，公司即日起正式啟動【全公司工作盤點與代理人制度】。
+
+本次盤點不是監控工時，而是希望幫大家把時間留給更有成就感的「創造性」與「啟發性」工作。請各位於【5 個工作日內】完成以下步驟：
+
+一、開啟表單：《盛欣_工作盤點與代理人矩陣表.xlsx》
+二、至「2.工作盤點與代理矩陣(填寫表)」下拉選取姓名，填寫您的 8–15 項核心工作（工時占比加總須為 100%）：
+  1. 日常工作（Routine）：固定週期、不做會影響營運或合規的例行事務 → 須建立 100% 實體代理與 SOP。
+  2. 創造性工作（Creative）：專案開發、活動企劃、流程改善等有明確交付目標 → 採進度接續型代理（檔案與窗口透明）。
+  3. 啟發性工作（Inspirational）：AI 工具探索、新玩法／新技術預研 → 不強迫硬湊，以知識沉澱與主管同步為主。
+三、務必填寫「相依系統／權限／檔案路徑」、「斷鏈容忍度（RTO）」、「第一代理人」與「代理就緒度（L0/L1/L2）」。
+  ※ 跨部兼任同仁請依不同角色分列填寫。
+
+【推動時程】
+• 第 1 週：全體 25 位同仁完成自填。
+• 第 2 週：各部／組主管複核工時占比、代理人與內控紅線（SoD）。
+• 第 3 週：副總召開跨部校準會定版，並針對紅燈項目排定 SOP 補齊與半天實戰演練。
+
+填寫過程中有任何問題，請隨時與直屬主管或副總經理室反應，感謝大家的配合！
+
+副總經理室 Howard Liao Ph.D.</div>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title" style="margin-bottom:14px;">斷鏈風險（RTO）與代理就緒度判讀標準</h2>
+        <div class="grid-2">
+          <div>
+            <p style="margin:0 0 8px;font-weight:700;color:var(--milan-forest);">斷鏈容忍度（RTO：主責缺席幾天會出事？）</p>
+            <p style="margin:6px 0;"><span class="pill pill-red">&lt;1天 (紅燈)</span> 缺席 1 天內即影響對外服務、版本、金流或合規；最高優先補 SOP 與演練。</p>
+            <p style="margin:6px 0;"><span class="pill pill-yel">2-3天 (黃燈)</span> 缺席 2–3 天內須有人接手續跑，否則進度延宕或客訴升溫。</p>
+            <p style="margin:6px 0;"><span class="pill pill-grn">&gt;1週 (綠燈)</span> 短期請假不影響運作，返崗後處理即可。</p>
+          </div>
+          <div>
+            <p style="margin:0 0 8px;font-weight:700;color:var(--milan-forest);">代理就緒度（檢視是否流於「紙上代理」）</p>
+            <p style="margin:6px 0;"><span class="pill pill-red">L0 無文件</span> 僅存於個人經驗，無 SOP 也無權限交接（搭配紅燈 RTO 為急迫風險）。</p>
+            <p style="margin:6px 0;"><span class="pill pill-yel">L1 有SOP未演練</span> 已有步驟與路徑，但代理人尚未實作過。</p>
+            <p style="margin:6px 0;"><span class="pill pill-grn">L2 已實作演練</span> 代理人已實際操作演練並確認權限暢通，可獨立頂替。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Categories & Dept Examples -->
+    <section id="panel-categories" class="panel">
+      <div class="grid-3" style="margin-bottom:18px;">
+        <div class="cat-card">
+          <h3>1. 日常工作（Routine）</h3>
+          <div>
+            <span class="pill pill-forest">基層 60–75%</span>
+            <span class="pill pill-gold">主管 30–40%</span>
+            <span class="pill pill-red">強制 100% 實體代理</span>
+          </div>
+          <p style="font-size:13.5px;margin:10px 0 0;">固定週期、有明確標準與流程、不做就會影響營運或合規。須完成 SOP 文件化與權限切換，也是優先導入 AI 自動化減壓的標的。</p>
+        </div>
+        <div class="cat-card creative">
+          <h3>2. 創造性工作（Creative）</h3>
+          <div>
+            <span class="pill pill-forest">基層 20–30%</span>
+            <span class="pill pill-gold">主管 40–50%</span>
+            <span class="pill pill-yel">進度接續型代理</span>
+          </div>
+          <p style="font-size:13.5px;margin:10px 0 0;">專案開發、玩法／活動優化、流程改善等有明確交付物的工作。代理人不須取代創意，但須掌握檔案路徑、卡點與對接窗口。</p>
+        </div>
+        <div class="cat-card inspirational">
+          <h3>3. 啟發性工作（Inspirational）</h3>
+          <div>
+            <span class="pill pill-forest">基層 5–10%</span>
+            <span class="pill pill-gold">主管 15–20%</span>
+            <span class="pill pill-grn">知識沉澱・不強迫代理</span>
+          </div>
+          <p style="font-size:13.5px;margin:10px 0 0;">前瞻技術／AI 工具探索、跨界構想與商業模式預研。不強迫基層硬湊，定期產出 1 頁提案與主管同步，納入職能升級與創新儲備。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="sec-title">盛欣各部門填寫實例對照</h2>
+          <div class="filter-bar" id="deptExFilters" style="margin-bottom:0;">
+            <button type="button" class="filter-pill active" data-dept="ALL">全部部門</button>
+            <button type="button" class="filter-pill" data-dept="技術部">技術部</button>
+            <button type="button" class="filter-pill" data-dept="企劃暨營運推廣">企劃暨營運推廣</button>
+            <button type="button" class="filter-pill" data-dept="客服部">客服部</button>
+            <button type="button" class="filter-pill" data-dept="管理部">管理部</button>
+            <button type="button" class="filter-pill" data-dept="財務部">財務部</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:16%;">部門</th>
+                <th style="width:28%;">日常工作（保底運轉）</th>
+                <th style="width:28%;">創造性工作（專案與優化）</th>
+                <th style="width:28%;">啟發性工作（前瞻與 AI）</th>
+              </tr>
+            </thead>
+            <tbody id="deptExBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 25-Person Roster & SoD -->
+    <section id="panel-roster" class="panel">
+      <div class="callout callout-rust">
+        <strong>盛欣內控職責分離（SoD）不可互代紅線：</strong><br />
+        1. <strong>財務部</strong>：王慈汶（主管）／游玉霜（主管代理人）與賴盈築（出納）嚴守「製單 vs. 放行」雙重授權，出納不得代理放行或保管銀行印鑑。<br />
+        2. <strong>棋牌營運與推廣</strong>：代理期間嚴守二元制衡，推廣嚴禁持有 AMS 劃撥權限與代收貨款；未見財務收款憑證絕不發放房卡。<br />
+        3. <strong>管理部</strong>：陳建州代理相關業務時，管理部自身之請購、人事、用印案件依規由副總經理核決，避免自審自核。
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="sec-title">25 人實名編制與組織指定代理人總表</h2>
+          <span class="pill pill-gold">★ 淡金底列＝高負載或跨部兼任關鍵校準節點</span>
+        </div>
+        <div class="filter-bar">
+          <input type="search" id="rosterSearch" class="search-input" placeholder="搜尋姓名、部門、產品線或代理人…" />
+          <button type="button" class="filter-pill active" data-rdept="ALL">全部 (25)</button>
+          <button type="button" class="filter-pill" data-rdept="技術部">技術部 (10)</button>
+          <button type="button" class="filter-pill" data-rdept="企劃暨營運推廣">企劃營運 (2)</button>
+          <button type="button" class="filter-pill" data-rdept="客服部">客服部 (4)</button>
+          <button type="button" class="filter-pill" data-rdept="管理部">管理部 (4)</button>
+          <button type="button" class="filter-pill" data-rdept="財務部">財務部 (3)</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>工號</th>
+                <th>姓名</th>
+                <th>部門／組別</th>
+                <th>職稱／角色</th>
+                <th>直屬主管</th>
+                <th>組織指定代理人</th>
+                <th>治理與負載備註</th>
+              </tr>
+            </thead>
+            <tbody id="rosterBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 3-Week Rollout & L2 Drill Checklist -->
+    <section id="panel-rollout" class="panel">
+      <div class="grid-3" style="margin-bottom:18px;">
+        <div class="cat-card">
+          <h3>第 1 週｜宣導與自填</h3>
+          <span class="pill pill-forest">全體 25 位同仁</span>
+          <p style="font-size:13.5px;margin:10px 0 0;">發布公告稿與 Excel 盤點表；同仁於 5 個工作日內完成 8–15 項核心工作填報、系統路徑標註與 RTO 自評，總工時須達 100%。</p>
+        </div>
+        <div class="cat-card creative">
+          <h3>第 2 週｜部組主管初審</h3>
+          <span class="pill pill-gold">各部／組主管</span>
+          <p style="font-size:13.5px;margin:10px 0 0;">檢核工時占比合理性、確認第一代理人與就緒度（L0/L1/L2）、剔除 SoD 內控衝突，標記所有「紅燈 RTO 且未達 L2」急迫項。</p>
+        </div>
+        <div class="cat-card inspirational">
+          <h3>第 3 週｜副總跨部校準</h3>
+          <span class="pill pill-red">副總經理室＋主管</span>
+          <p style="font-size:13.5px;margin:10px 0 0;">重點檢視資訊維運（鄭元翔➔林琮緯）與跨部兼任節點負載，定版納管，排定下一季 SOP 補齊與半天實戰演練時程。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="sec-title">L2「半天實戰演練」落地檢核清單（自動儲存進度）</h2>
+          <button type="button" class="filter-pill" id="btnResetChecks">重設勾選</button>
+        </div>
+        <div id="checklistWrap"></div>
+      </div>
+    </section>
+
+    <footer>
+      盛欣、盛碁科技網絡｜內部治理與營運韌性專區（002）｜制定：Howard Liao Ph.D.
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2400);
+      }
+
+      // Tabs
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const panels = document.querySelectorAll(".panel");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = btn.getAttribute("data-tab");
+          tabBtns.forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          panels.forEach(function (p) { p.classList.remove("active"); });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          const panel = document.getElementById("panel-" + target);
+          if (panel) panel.classList.add("active");
+          window.scrollTo(0, 0);
+        });
+      });
+
+      // Copy Memo
+      function copyMemo() {
+        const text = document.getElementById("memoText").textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast("已複製完整公告稿，可直接貼上 LINE 或 Email！");
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("已複製完整公告稿！");
+      }
+      document.getElementById("btnCopyHero").addEventListener("click", copyMemo);
+      document.getElementById("btnCopyMemo").addEventListener("click", copyMemo);
+
+      // Department Examples
+      const deptExamples = [
+        {
+          dept: "技術部",
+          routine: "版本上線部署、伺服器與資料庫巡檢備份、既有 Bug 修復、測試回歸驗證、例行美術切圖與規格輸出。",
+          creative: "新遊戲平台底層架構優化、CI/CD 與自動化測試腳本建置、新風格角色／場景主視覺設計。",
+          inspirational: "導入 AI 輔助寫碼／自動產圖工作流、新型態防作弊演算法預研、大數據玩家行為預測模型。"
+        },
+        {
+          dept: "企劃暨營運推廣",
+          routine: "AMS 後台巡檢、開桌率與房卡消耗日報、例行活動上架與社群排程、代理商日常商務對接。",
+          creative: "節慶主題活動企劃、代理商分級激勵方案優化、寵物養成數值平衡調校。",
+          inspirational: "新產品線玩法原型構想、跨界異業合作或全新獲客漏斗設計。"
+        },
+        {
+          dept: "客服部",
+          routine: "玩家即時客訴回覆、儲值爭議初步查核與轉單、異常帳號與可疑夥牌通報登記。",
+          creative: "高頻客訴歸因分析並回饋產品改善、標準話術庫與 FAQ 知識庫建置。",
+          inspirational: "導入 AI 智能客服分流機制、VIP 代理商／核心玩家滿意度預警模型。"
+        },
+        {
+          dept: "管理部",
+          routine: "考勤假勤審核、勞健保申報、行政採購與庶務耗材管理、前台接待與資產盤點歸檔。",
+          creative: "ISO 四階制度與表單電子化優化、新人入職訓練手冊改版、供應商評鑑機制升級。",
+          inspirational: "跨部門績效與留才機制設計、行政流程 AI 助理與自動化通知導入。"
+        },
+        {
+          dept: "財務部",
+          routine: "請採驗付三單比對、出納匯款製單與主管放行、銀行調節表、稅務申報與 IFRS 15 房卡耗卡結轉。",
+          creative: "預算與現金流預警儀表板建置、月結帳務加速與憑證數位化對接。",
+          inspirational: "自動化報表與 AI 異常傳票初審工具導入、多產品線毛利分析模型。"
+        }
+      ];
+
+      function renderDeptExamples(filter) {
+        const tbody = document.getElementById("deptExBody");
+        const rows = deptExamples.filter(function (d) {
+          return filter === "ALL" || d.dept === filter;
+        });
+        tbody.innerHTML = rows.map(function (d) {
+          return "<tr>" +
+            "<td><strong>" + escapeHtml(d.dept) + "</strong></td>" +
+            "<td>" + escapeHtml(d.routine) + "</td>" +
+            "<td>" + escapeHtml(d.creative) + "</td>" +
+            "<td>" + escapeHtml(d.inspirational) + "</td>" +
+            "</tr>";
+        }).join("");
+      }
+      renderDeptExamples("ALL");
+
+      document.querySelectorAll("#deptExFilters .filter-pill").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("#deptExFilters .filter-pill").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          renderDeptExamples(btn.getAttribute("data-dept"));
+        });
+      });
+
+      // 25-Person Roster
+      const roster = [
+        ["A001","吳總經理","總經理室","總經理 (L3)","-","廖倫豪 (副總經理)","最高核決權；法務委外直屬"],
+        ["B026","廖倫豪","副總經理室","副總經理 (L2/兼資安主管)","吳總經理","吳總經理 / 各部主管","全公司審簽；技術/企劃/客服督導"],
+        ["A022","趙柏凱","技術部／開發組","組主管","廖倫豪","林秉韶","主管代理人：林秉韶"],
+        ["A051","林秉韶","技術部／開發組","主管代理人 (進階)","趙柏凱","趙柏凱","前端核心；開發組主管代理人"],
+        ["A066","鄭元翔","技術部／資訊維運組","組主管","廖倫豪","林琮緯","大數據暨AI／資安／新遊戲平台底層負責人；高關鍵節點"],
+        ["B029","林琮緯","技術部／資訊維運組","主管代理人 (基礎)","鄭元翔","鄭元翔","★兼後端與新遊戲平台底層代理；高負載重點關注"],
+        ["A011","魏淑禎","技術部／美術組","組主管","廖倫豪","潘羿彰","主管代理人：潘羿彰"],
+        ["A012","潘羿彰","技術部／美術組","主管代理人 (進階)","魏淑禎","魏淑禎","美術組主管代理人；動效與特效"],
+        ["A057","陳俞任","技術部／美術組","專員／設計師 (進階)","魏淑禎","潘羿彰","UI/UX 視覺與介面適配"],
+        ["A068","張丞佑","技術部／美術組","專員／設計師 (基礎)","魏淑禎","陳俞任","2D 素材、排版與切圖"],
+        ["A049","凃睿修","技術部／測試組","組主管","廖倫豪","蕭智瑜","主管代理人：蕭智瑜；發版 Quality Gate"],
+        ["B030","蕭智瑜","技術部／測試組","主管代理人 (基礎)","凃睿修","凃睿修","測試組主管代理人；黑箱與回歸測試"],
+        ["A060","張哲豪","企劃暨營運推廣","部門主管／寵物產品負責人","廖倫豪","曾翊庭","寵物遊戲產品負責人；代理人：曾翊庭"],
+        ["A033","曾翊庭","企劃暨營運推廣","專員 (進階)／代理人","張哲豪","張哲豪","★跨部兼任測試組；盤點須拆分企劃與測試工時"],
+        ["A071","謝欣燁","客服部","部門主管／棋牌產品負責人","廖倫豪","張晉杰(客服) / 陳建州(棋牌)","★跨部兼任；客服由張晉杰代理、棋牌由陳建州代理"],
+        ["A081","張晉杰","客服部","主管代理人 (基礎)","謝欣燁","謝欣燁","客服部主管代理人"],
+        ["A086","耿舜儀","客服部","專員 (基礎)","謝欣燁","吳玟儀","工單派發、代理商諮詢與異常通報"],
+        ["A090","吳玟儀","客服部","專員 (基礎)","謝欣燁","耿舜儀","社群互動、寵物客服與案件統計"],
+        ["A002","陳建州","管理部／人資總務組","部門主管","吳總經理","楊芮郗","★兼棋牌產品線代理；管理部自案由副總核決(SoD)"],
+        ["A076","楊芮郗","管理部／人資總務組","主管代理人 (進階)","陳建州","陳建州","管理部主管代理人；人資考勤與總務協調"],
+        ["A087","印厚承","管理部／人資總務組","專員／司機 (進階)","陳建州","楊芮郗","公務支援、資產盤點與合約歸檔"],
+        ["A088","王韻庭","管理部／人資總務組","前台／助理 (基礎)","陳建州","楊芮郗","前台接待、收發與會議室管理（代收≠驗收）"],
+        ["A003","王慈汶","財務部","部門主管","吳總經理","游玉霜","財務放行與銀行印鑑保管；嚴守雙重授權(SoD)"],
+        ["A082","游玉霜","財務部","主管代理人 (基礎)","王慈汶","王慈汶","財務部主管代理人；傳票審核與核銷"],
+        ["A084","賴盈築","財務部","出納／會計 (進階)","王慈汶","游玉霜","★出納製單與稅務申報；不可代理放行或保管銀行印鑑(SoD)"]
+      ];
+
+      let activeRosterDept = "ALL";
+      const searchInput = document.getElementById("rosterSearch");
+      function renderRoster() {
+        const q = (searchInput.value || "").trim().toLowerCase();
+        const tbody = document.getElementById("rosterBody");
+        const filtered = roster.filter(function (r) {
+          const deptMatch = activeRosterDept === "ALL" || r[2].indexOf(activeRosterDept) === 0;
+          if (!deptMatch) return false;
+          if (!q) return true;
+          return r.join(" ").toLowerCase().indexOf(q) !== -1;
+        });
+        tbody.innerHTML = filtered.map(function (r) {
+          const isHi = r[6].indexOf("★") !== -1;
+          return "<tr class=\"" + (isHi ? "highlight-row" : "") + "\">" +
+            "<td>" + escapeHtml(r[0]) + "</td>" +
+            "<td><strong>" + escapeHtml(r[1]) + "</strong></td>" +
+            "<td>" + escapeHtml(r[2]) + "</td>" +
+            "<td>" + escapeHtml(r[3]) + "</td>" +
+            "<td>" + escapeHtml(r[4]) + "</td>" +
+            "<td><strong>" + escapeHtml(r[5]) + "</strong></td>" +
+            "<td>" + escapeHtml(r[6]) + "</td>" +
+            "</tr>";
+        }).join("");
+      }
+      renderRoster();
+
+      searchInput.addEventListener("input", renderRoster);
+      document.querySelectorAll("[data-rdept]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-rdept]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          activeRosterDept = btn.getAttribute("data-rdept");
+          renderRoster();
+        });
+      });
+
+      // Checklist
+      const checkItems = [
+        "【帳號與權限驗證】代理人實際登入目標系統（AMS、GitLab、GCP、NAS、網銀或 CRM），確認權限正常且不違反 SoD。",
+        "【資訊維運紅燈演練】林琮緯在鄭元翔旁觀下，獨立完成一次伺服器巡檢、備份驗證與警報處置。",
+        "【棋牌營運紅燈演練】陳建州於謝欣燁旁觀下，演練鬥陣歡樂城房卡日報檢核與活動異常回報流程。",
+        "【客服與客訴升級演練】張晉杰獨立執行一次儲值爭議協查與異常夥牌回報派單。",
+        "【財務雙重授權確認】確認王慈汶➔游玉霜放行備援流程順暢，且出納賴盈築嚴格維持製單與印鑑分離。",
+        "【高耗時日常 AI 減壓清單】從盤點總表挑出前 5 項「日常工作＋AI 潛力高」項目，納入下季自動化排程。"
+      ];
+      const LS_KEY = "sx002_drill_checks_v1";
+      let savedChecks = {};
+      try { savedChecks = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch (e) { savedChecks = {}; }
+
+      function renderChecks() {
+        const wrap = document.getElementById("checklistWrap");
+        wrap.innerHTML = checkItems.map(function (txt, idx) {
+          const checked = !!savedChecks[idx];
+          return "<label class=\"check-item" + (checked ? " done" : "") + "\">" +
+            "<input type=\"checkbox\" data-cidx=\"" + idx + "\"" + (checked ? " checked" : "") + " />" +
+            "<span>" + escapeHtml(txt) + "</span>" +
+            "</label>";
+        }).join("");
+        wrap.querySelectorAll("input[type=checkbox]").forEach(function (cb) {
+          cb.addEventListener("change", function () {
+            const idx = cb.getAttribute("data-cidx");
+            savedChecks[idx] = cb.checked;
+            try { localStorage.setItem(LS_KEY, JSON.stringify(savedChecks)); } catch (e) {}
+            renderChecks();
+          });
+        });
+      }
+      renderChecks();
+
+      document.getElementById("btnResetChecks").addEventListener("click", function () {
+        savedChecks = {};
+        try { localStorage.removeItem(LS_KEY); } catch (e) {}
+        renderChecks();
+        showToast("已重設演練檢核清單");
+      });
+    })();
+  </script>
+</body>
+</html>
