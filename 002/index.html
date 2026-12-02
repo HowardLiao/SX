@@ -510,6 +510,35 @@
       border-radius: 3px;
       margin-right: 6px;
     }
+    .meter-tip {
+      margin-top: 12px;
+      padding: 11px 14px;
+      background: #FAF7F2;
+      border: 1px solid var(--border-stone);
+      border-left: 3.5px solid var(--milan-gold);
+      border-radius: 10px;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: var(--text-ink);
+    }
+    .meter-tip strong {
+      color: var(--milan-forest);
+    }
+    .field-invalid {
+      border-color: var(--status-red-txt) !important;
+      background: #FFF7F6 !important;
+      box-shadow: 0 0 0 3px rgba(165, 40, 27, 0.12) !important;
+    }
+    .field-error-msg {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--status-red-txt);
+    }
+    .task-card.has-error {
+      border-color: rgba(165, 40, 27, 0.7);
+      box-shadow: 0 0 0 2px rgba(165, 40, 27, 0.08);
+    }
 
     /* ===== SoD Alert Box ===== */
     .alert-stack {
@@ -1034,6 +1063,10 @@
           <span><i class="legend-dot" style="background:var(--milan-terracotta)"></i>啟發性工作：<strong id="pctInspire">0%</strong></span>
           <span>已填項數：<strong id="personalTaskCount">0</strong> 項</span>
         </div>
+        <div class="meter-tip">
+          💡 <strong>占比計算方式（以「每月平均」估算）：</strong>每天的工作流程與工時分配不可能一模一樣，建議以<strong>單月平均值</strong>估算各項占比。<br />
+          <strong>範例：</strong>若 11 月上半月每天約花 <strong>60%</strong> 處理日常工作、下半月下降至 <strong>50%</strong>，則日常工作占比即為 <strong>(60% + 50%) ÷ 2 = 55%</strong>，所有項目合計達 100% 即可。
+        </div>
       </div>
 
       <!-- Live SoD / Validation Alerts -->
@@ -1196,12 +1229,12 @@
         </div>
         <div class="guide-card gold">
           <h3>② 創造性工作（Creative）</h3>
-          <p>解決非例行問題、專案開發、流程改善、節慶活動與代理商激勵方案等具明確交付目標的工作。</p>
+          <p>探索 AI 工具自動化減壓、防作弊預研、跨界構想與商業模式前瞻探索。</p>
           <div class="guide-meta"><strong>建議占比：</strong>基層 20–30% ／ 主管 40–50%<br /><strong>代理要求：</strong>進度接續型代理，代理人須掌握檔案路徑與窗口。</div>
         </div>
         <div class="guide-card terra">
           <h3>③ 啟發性工作（Inspirational）</h3>
-          <p>探索 AI 工具自動化減壓、防作弊預研、跨界構想與商業模式前瞻探索。</p>
+          <p>解決非例行問題、專案開發、流程改善、節慶活動與代理商激勵方案等具明確交付目標的工作。</p>
           <div class="guide-meta"><strong>建議占比：</strong>基層 5–10% ／ 主管 15–20%<br /><strong>代理要求：</strong>不設硬性代理，改採 1 頁提案知識沉澱與主管同步。</div>
         </div>
       </div>
@@ -1287,6 +1320,8 @@
 
       // Working draft for currently selected colleague
       let workingTasks = [];
+      let validationErrors = {};
+      let validationSummary = [];
       let dashDeptFilter = 'ALL';
       let dashSearchText = '';
 
@@ -1357,6 +1392,8 @@
 
       function loadColleagueIntoEditor(empId) {
         currentEmpId = empId;
+        validationErrors = {};
+        validationSummary = [];
         localStorage.setItem(LAST_USER_ID, empId);
         const emp = ROSTER_BY_ID[empId];
         const saved = store.records[empId];
@@ -1439,8 +1476,15 @@
         listEl.innerHTML = workingTasks.map(function (t, idx) {
           const isUrgent = t.rto === '<1天(紅燈)' && t.ready !== 'L2 已實作演練';
           const seq = 'W-' + String(idx + 1).padStart(2, '0');
+          const errTitle = validationErrors[idx + ':title'] || '';
+          const errPct = validationErrors[idx + ':pct'] || '';
+          const errFreq = validationErrors[idx + ':freq'] || '';
+          const errRto = validationErrors[idx + ':rto'] || '';
+          const errDeputy = validationErrors[idx + ':deputy'] || '';
+          const errReady = validationErrors[idx + ':ready'] || '';
+          const hasCardErr = !!(errTitle || errPct || errFreq || errRto || errDeputy || errReady);
           return (
-            '<div class="task-card' + (isUrgent ? ' urgent' : '') + '" data-idx="' + idx + '">' +
+            '<div class="task-card' + (isUrgent ? ' urgent' : '') + (hasCardErr ? ' has-error' : '') + '" data-idx="' + idx + '">' +
               '<div class="task-card-head">' +
                 '<div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">' +
                   '<span class="task-seq">' + seq + '</span>' +
@@ -1457,46 +1501,52 @@
               '<div class="task-grid-2">' +
                 '<div>' +
                   '<label class="field-label">工作項目與具體產出物 *</label>' +
-                  '<input class="input" type="text" data-field="title" data-idx="' + idx + '" value="' + escapeHtml(t.title) + '" placeholder="例：每日伺服器健康巡檢與資料庫備份驗證（產出：維運巡檢紀錄）" />' +
+                  '<input class="input' + (errTitle ? ' field-invalid' : '') + '" type="text" data-field="title" data-idx="' + idx + '" value="' + escapeHtml(t.title) + '"' + (errTitle ? ' aria-invalid="true"' : '') + ' placeholder="例：每日伺服器健康巡檢與資料庫備份驗證（產出：維運巡檢紀錄）" />' +
+                  (errTitle ? '<div class="field-error-msg" data-err-for="' + idx + ':title">' + escapeHtml(errTitle) + '</div>' : '') +
                 '</div>' +
                 '<div>' +
                   '<label class="field-label">工時占比 (%) *</label>' +
                   '<div class="pct-control">' +
                     '<input class="pct-range" type="range" min="0" max="100" step="5" data-field="pctRange" data-idx="' + idx + '" value="' + Number(t.pct || 0) + '" />' +
-                    '<input class="input pct-num" type="number" min="0" max="100" step="1" data-field="pct" data-idx="' + idx + '" value="' + Number(t.pct || 0) + '" />' +
+                    '<input class="input pct-num' + (errPct ? ' field-invalid' : '') + '" type="number" min="0" max="100" step="1" data-field="pct" data-idx="' + idx + '" value="' + Number(t.pct || 0) + '"' + (errPct ? ' aria-invalid="true"' : '') + ' />' +
                     '<span style="font-weight:700; color:var(--text-muted);">%</span>' +
                   '</div>' +
+                  (errPct ? '<div class="field-error-msg" data-err-for="' + idx + ':pct">' + escapeHtml(errPct) + '</div>' : '') +
                 '</div>' +
               '</div>' +
 
               '<div class="task-grid-4">' +
                 '<div>' +
                   '<label class="field-label">執行頻率 *</label>' +
-                  '<select class="select" data-field="freq" data-idx="' + idx + '">' +
+                  '<select class="select' + (errFreq ? ' field-invalid' : '') + '" data-field="freq" data-idx="' + idx + '"' + (errFreq ? ' aria-invalid="true"' : '') + '>' +
                     ['每日', '每週', '每月', '每季', '專案', '不定期'].map(function (o) {
                       return '<option value="' + o + '"' + (t.freq === o ? ' selected' : '') + '>' + o + '</option>';
                     }).join('') +
                   '</select>' +
+                  (errFreq ? '<div class="field-error-msg" data-err-for="' + idx + ':freq">' + escapeHtml(errFreq) + '</div>' : '') +
                 '</div>' +
                 '<div>' +
                   '<label class="field-label">斷鏈容忍度 (RTO) *</label>' +
-                  '<select class="select" data-field="rto" data-idx="' + idx + '">' +
+                  '<select class="select' + (errRto ? ' field-invalid' : '') + '" data-field="rto" data-idx="' + idx + '"' + (errRto ? ' aria-invalid="true"' : '') + '>' +
                     ['<1天(紅燈)', '2-3天(黃燈)', '>1週(綠燈)'].map(function (o) {
                       return '<option value="' + escapeHtml(o) + '"' + (t.rto === o ? ' selected' : '') + '>' + escapeHtml(o) + '</option>';
                     }).join('') +
                   '</select>' +
+                  (errRto ? '<div class="field-error-msg" data-err-for="' + idx + ':rto">' + escapeHtml(errRto) + '</div>' : '') +
                 '</div>' +
                 '<div>' +
                   '<label class="field-label">第一代理人 *</label>' +
-                  '<select class="select" data-field="deputy" data-idx="' + idx + '">' + buildDeputyOptions(t.deputy) + '</select>' +
+                  '<select class="select' + (errDeputy ? ' field-invalid' : '') + '" data-field="deputy" data-idx="' + idx + '"' + (errDeputy ? ' aria-invalid="true"' : '') + '>' + buildDeputyOptions(t.deputy) + '</select>' +
+                  (errDeputy ? '<div class="field-error-msg" data-err-for="' + idx + ':deputy">' + escapeHtml(errDeputy) + '</div>' : '') +
                 '</div>' +
                 '<div>' +
                   '<label class="field-label">代理就緒度 *</label>' +
-                  '<select class="select" data-field="ready" data-idx="' + idx + '">' +
+                  '<select class="select' + (errReady ? ' field-invalid' : '') + '" data-field="ready" data-idx="' + idx + '"' + (errReady ? ' aria-invalid="true"' : '') + '>' +
                     ['L0 無文件', 'L1 有SOP未演練', 'L2 已實作演練'].map(function (o) {
                       return '<option value="' + o + '"' + (t.ready === o ? ' selected' : '') + '>' + o + '</option>';
                     }).join('') +
                   '</select>' +
+                  (errReady ? '<div class="field-error-msg" data-err-for="' + idx + ':ready">' + escapeHtml(errReady) + '</div>' : '') +
                 '</div>' +
               '</div>' +
 
@@ -1589,20 +1639,104 @@
         }
 
         const alerts = evaluateSoDAlerts(emp, workingTasks);
-        document.getElementById('sodAlertStack').innerHTML = alerts.map(function (a) {
+        const allAlerts = validationSummary.length > 0
+          ? [{ level: 'red', text: '🚫 【必填欄位驗證未通過】' + validationSummary.join('；') }].concat(alerts)
+          : alerts;
+        document.getElementById('sodAlertStack').innerHTML = allAlerts.map(function (a) {
           return '<div class="alert-box ' + a.level + '">' + escapeHtml(a.text) + '</div>';
         }).join('');
       }
 
+      function validateWorkingTasks(emp, tasks) {
+        const errors = {};
+        const summary = [];
+        let firstInvalid = null;
+
+        function addErr(idx, field, msg, label) {
+          errors[idx + ':' + field] = msg;
+          if (!firstInvalid) firstInvalid = { idx: idx, field: field };
+          return label;
+        }
+
+        tasks.forEach(function (t, idx) {
+          const seq = 'W-' + String(idx + 1).padStart(2, '0');
+          const missingLabels = [];
+
+          if (!t.title || !String(t.title).trim()) {
+            missingLabels.push(addErr(idx, 'title', '請填寫工作項目與具體產出物', '工作項目與具體產出物'));
+          }
+          const pctNum = Number(t.pct);
+          if (t.pct === '' || t.pct === null || t.pct === undefined || isNaN(pctNum) || pctNum <= 0 || pctNum > 100) {
+            missingLabels.push(addErr(idx, 'pct', '工時占比 (%) 須大於 0% 且不超過 100%', '工時占比'));
+          }
+          if (!t.freq || !String(t.freq).trim()) {
+            missingLabels.push(addErr(idx, 'freq', '請選擇執行頻率', '執行頻率'));
+          }
+          if (!t.rto || !String(t.rto).trim()) {
+            missingLabels.push(addErr(idx, 'rto', '請選擇斷鏈容忍度 (RTO)', '斷鏈容忍度'));
+          }
+          if (!t.deputy || !String(t.deputy).trim()) {
+            missingLabels.push(addErr(idx, 'deputy', '請選擇第一代理人', '第一代理人'));
+          } else if (t.deputy === emp.name) {
+            missingLabels.push(addErr(idx, 'deputy', '第一代理人不可設為本人', '第一代理人不可為本人'));
+          } else if ((emp.name === '王慈汶' || emp.name === '游玉霜') && t.deputy === '賴盈築') {
+            missingLabels.push(addErr(idx, 'deputy', '財務部 SoD 紅線：出納不可代理主管放行', '第一代理人違反財務 SoD'));
+          }
+          if (!t.ready || !String(t.ready).trim()) {
+            missingLabels.push(addErr(idx, 'ready', '請選擇代理就緒度', '代理就緒度'));
+          }
+
+          if (missingLabels.length > 0) {
+            summary.push(seq + ' 缺少／有誤：' + missingLabels.join('、'));
+          }
+        });
+
+        return {
+          valid: Object.keys(errors).length === 0,
+          errors: errors,
+          summary: summary,
+          firstInvalid: firstInvalid
+        };
+      }
+
       function saveCurrentPerson() {
         const emp = ROSTER_BY_ID[currentEmpId];
-        const cleaned = workingTasks.filter(function (t) {
-          return (t.title && t.title.trim() !== '') || Number(t.pct) > 0;
-        });
-        if (cleaned.length === 0) {
+        if (!emp) {
+          showToast('⚠️ 請先選擇填寫同仁');
+          return;
+        }
+        if (!workingTasks || workingTasks.length === 0) {
+          validationErrors = {};
+          validationSummary = ['請至少新增 1 筆工作項目並填寫所有「*」必填欄位'];
+          updatePersonalSummary();
           showToast('⚠️ 請至少填寫 1 筆有效工作項目再存檔');
           return;
         }
+        const check = validateWorkingTasks(emp, workingTasks);
+        if (!check.valid) {
+          validationErrors = check.errors;
+          validationSummary = check.summary;
+          renderTaskList();
+          updatePersonalSummary();
+          if (check.firstInvalid) {
+            const sel = '[data-idx="' + check.firstInvalid.idx + '"][data-field="' + check.firstInvalid.field + '"]';
+            const badEl = document.querySelector(sel);
+            if (badEl) {
+              badEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              setTimeout(function () { badEl.focus(); }, 200);
+            }
+          }
+          showToast('⚠️ 尚有標記「*」的必填欄位未填寫完整，無法存檔，請依紅框提示補齊');
+          return;
+        }
+        validationErrors = {};
+        validationSummary = [];
+        const cleaned = workingTasks.map(function (t) {
+          return Object.assign({}, t, {
+            title: String(t.title).trim(),
+            pct: Number(t.pct)
+          });
+        });
         const nowStr = formatNow();
         store.records[currentEmpId] = {
           empId: emp.id,
@@ -1614,6 +1748,8 @@
         persistStore();
         syncColleagueSelectors();
         renderProfile();
+        renderTaskList();
+        updatePersonalSummary();
         renderDashboard();
         if (window._triggerFluidPulse) window._triggerFluidPulse(0.5, 0.5, 2.2);
         showToast('✅ 已成功存檔：' + emp.name + '（共 ' + cleaned.length + ' 項，' + nowStr + '）');
@@ -1864,6 +2000,8 @@
 
       document.getElementById('btnApplyStarter').addEventListener('click', function () {
         const emp = ROSTER_BY_ID[currentEmpId];
+        validationErrors = {};
+        validationSummary = [];
         workingTasks = [
           makeBlankTask(emp, '日常工作', 60),
           makeBlankTask(emp, '創造性工作', 30),
@@ -1881,6 +2019,8 @@
         if (!SAMPLE_BY_ID[currentEmpId]) {
           cloned.deputy = ROSTER_BY_NAME[emp.deputy] ? emp.deputy : '';
         }
+        validationErrors = {};
+        validationSummary = [];
         workingTasks.unshift(cloned);
         renderTaskList();
         updatePersonalSummary();
@@ -1897,6 +2037,8 @@
       });
 
       document.getElementById('btnClearPerson').addEventListener('click', function () {
+        validationErrors = {};
+        validationSummary = [];
         workingTasks = [];
         renderTaskList();
         updatePersonalSummary();
@@ -1932,10 +2074,42 @@
           updatePersonalSummary();
         } else if (action === 'del') {
           workingTasks.splice(idx, 1);
+          validationErrors = {};
+          validationSummary = [];
           renderTaskList();
           updatePersonalSummary();
         }
       });
+
+      function clearFieldValidation(idx, field, el) {
+        const key = idx + ':' + (field === 'pctRange' ? 'pct' : field);
+        if (validationErrors[key]) {
+          delete validationErrors[key];
+          if (el) {
+            el.classList.remove('field-invalid');
+            el.removeAttribute('aria-invalid');
+          }
+          const card = el && el.closest('.task-card');
+          if (card) {
+            if (field === 'pctRange') {
+              const numEl = card.querySelector('[data-field="pct"]');
+              if (numEl) {
+                numEl.classList.remove('field-invalid');
+                numEl.removeAttribute('aria-invalid');
+              }
+            }
+            const errMsg = card.querySelector('[data-err-for="' + key + '"]');
+            if (errMsg) errMsg.remove();
+            if (!card.querySelector('.field-invalid')) {
+              card.classList.remove('has-error');
+            }
+          }
+          if (Object.keys(validationErrors).length === 0 && validationSummary.length > 0) {
+            validationSummary = [];
+            updatePersonalSummary();
+          }
+        }
+      }
 
       taskListEl.addEventListener('input', function (e) {
         const el = e.target;
@@ -1952,9 +2126,11 @@
             if (rng && rng !== el) rng.value = val;
             if (num && num !== el) num.value = val;
           }
+          if (val > 0) clearFieldValidation(idx, field, el);
           updatePersonalSummary();
         } else {
           workingTasks[idx][field] = el.value;
+          if (String(el.value || '').trim() !== '') clearFieldValidation(idx, field, el);
           if (field === 'rto' || field === 'ready' || field === 'deputy') {
             updatePersonalSummary();
             if (field === 'rto' || field === 'ready') renderTaskList();
